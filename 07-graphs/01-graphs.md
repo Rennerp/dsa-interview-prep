@@ -1,196 +1,157 @@
 # Graphs
 
-## Representations
+Un grafo modela relaciones.
 
-```cpp
-int V = 5;  // vertices 0..4
-
-// Adjacency list (most common for sparse graphs)
-vector<vector<int>> adj(V);
-adj[0] = {1, 2};
-adj[1] = {0, 3};
-
-// Weighted adjacency list
-vector<vector<pair<int,int>>> wadj(V);  // {neighbor, weight}
-wadj[0].push_back({1, 5});
-
-// Adjacency matrix (dense graphs, O(V²) space)
-vector<vector<int>> matrix(V, vector<int>(V, 0));
-matrix[0][1] = 1;
-
-// Edge list
-vector<tuple<int,int,int>> edges;  // {u, v, weight}
-edges.push_back({0, 1, 5});
+```text
+vertex = elemento
+edge = conexion entre elementos
 ```
 
-## BFS — Breadth-First Search
+## Representaciones
 
-Explores level by level. Finds **shortest path** (unweighted).
+### Adjacency List
 
-```cpp
-// Returns shortest distances from src
-vector<int> bfs(vector<vector<int>>& adj, int src) {
-    int V = adj.size();
-    vector<int> dist(V, -1);
-    queue<int> q;
-    dist[src] = 0;
-    q.push(src);
-
-    while (!q.empty()) {
-        int u = q.front(); q.pop();
-        for (int v : adj[u]) {
-            if (dist[v] == -1) {
-                dist[v] = dist[u] + 1;
-                q.push(v);
-            }
-        }
-    }
-    return dist;
-}
+```text
+graph[node] = list of neighbors
 ```
 
-## DFS — Depth-First Search
+Es la representacion mas comun.
 
-```cpp
-// Recursive DFS
-void dfs(vector<vector<int>>& adj, int u, vector<bool>& visited) {
-    visited[u] = true;
-    for (int v : adj[u]) {
-        if (!visited[v]) dfs(adj, v, visited);
-    }
-}
+### Edge List
 
-// Iterative DFS
-void dfsIter(vector<vector<int>>& adj, int src) {
-    vector<bool> visited(adj.size(), false);
-    stack<int> stk;
-    stk.push(src);
-
-    while (!stk.empty()) {
-        int u = stk.top(); stk.pop();
-        if (visited[u]) continue;
-        visited[u] = true;
-        for (int v : adj[u]) stk.push(v);
-    }
-}
+```text
+edges = [(from, to), ...]
 ```
 
-## Topological Sort (DAG)
+Util para Union-Find, Kruskal y algunos problemas de pesos.
 
-```cpp
-// Kahn's Algorithm (BFS-based)
-vector<int> topoSort(int V, vector<vector<int>>& adj) {
-    vector<int> inDegree(V, 0);
-    for (int u = 0; u < V; u++)
-        for (int v : adj[u]) inDegree[v]++;
+### Matrix
 
-    queue<int> q;
-    for (int i = 0; i < V; i++) if (inDegree[i] == 0) q.push(i);
-
-    vector<int> order;
-    while (!q.empty()) {
-        int u = q.front(); q.pop();
-        order.push_back(u);
-        for (int v : adj[u]) if (--inDegree[v] == 0) q.push(v);
-    }
-    return order;  // size < V if cycle exists
-}
+```text
+matrix[i][j] = true if i connects to j
 ```
 
-## Dijkstra's — Shortest Path (non-negative weights)
+Usa mas memoria: O(V^2).
 
-```cpp
-vector<int> dijkstra(int V, vector<vector<pair<int,int>>>& adj, int src) {
-    vector<int> dist(V, INT_MAX);
-    priority_queue<pair<int,int>, vector<pair<int,int>>, greater<>> pq;
-    dist[src] = 0;
-    pq.push({0, src});
+## BFS
 
-    while (!pq.empty()) {
-        auto [d, u] = pq.top(); pq.pop();
-        if (d > dist[u]) continue;   // stale entry
+Breadth-first search explora por niveles.
 
-        for (auto [v, w] : adj[u]) {
-            if (dist[u] + w < dist[v]) {
-                dist[v] = dist[u] + w;
-                pq.push({dist[v], v});
-            }
-        }
-    }
-    return dist;
-}
+```text
+queue = [start]
+visited = set with start
+
+while queue is not empty:
+    node = dequeue
+
+    for each neighbor in graph[node]:
+        if neighbor is not visited:
+            add neighbor to visited
+            enqueue neighbor
 ```
 
-## Union-Find (Disjoint Set Union)
+Usalo para:
 
-```cpp
-struct DSU {
-    vector<int> parent, rank;
+- shortest path sin pesos;
+- niveles;
+- grids con distancia minima.
 
-    DSU(int n) : parent(n), rank(n, 0) {
-        iota(parent.begin(), parent.end(), 0);
-    }
+## DFS
 
-    int find(int x) {
-        if (parent[x] != x) parent[x] = find(parent[x]);  // path compression
-        return parent[x];
-    }
+Depth-first search explora hasta el fondo antes de volver.
 
-    bool unite(int x, int y) {
-        int px = find(x), py = find(y);
-        if (px == py) return false;  // already connected
-        if (rank[px] < rank[py]) swap(px, py);
-        parent[py] = px;
-        if (rank[px] == rank[py]) rank[px]++;
-        return true;
-    }
+```text
+function dfs(node):
+    if node is visited:
+        return
 
-    bool connected(int x, int y) { return find(x) == find(y); }
-};
+    add node to visited
+
+    for each neighbor in graph[node]:
+        dfs(neighbor)
 ```
 
-## Grid BFS/DFS
+Usalo para:
 
-Many graph problems are given as 2D grids.
+- componentes conectados;
+- detectar ciclos;
+- explorar islas;
+- backtracking sobre grafos.
 
-```cpp
-// Number of Islands
-int numIslands(vector<vector<char>>& grid) {
-    int m = grid.size(), n = grid[0].size(), count = 0;
-    vector<pair<int,int>> dirs = {{0,1},{0,-1},{1,0},{-1,0}};
+## Topological Sort
 
-    function<void(int,int)> dfs = [&](int r, int c) {
-        if (r < 0 || r >= m || c < 0 || c >= n || grid[r][c] != '1') return;
-        grid[r][c] = '0';   // mark visited
-        for (auto [dr, dc] : dirs) dfs(r+dr, c+dc);
-    };
+Sirve para dependencias en grafos dirigidos sin ciclos.
 
-    for (int r = 0; r < m; r++)
-        for (int c = 0; c < n; c++)
-            if (grid[r][c] == '1') { dfs(r, c); count++; }
+Ejemplo: cursos con prerequisitos.
 
-    return count;
-}
+```text
+in_degree = count incoming edges for each node
+queue = all nodes with in_degree 0
+order = empty list
+
+while queue is not empty:
+    node = dequeue
+    add node to order
+
+    for each neighbor:
+        in_degree[neighbor] = in_degree[neighbor] - 1
+        if in_degree[neighbor] == 0:
+            enqueue neighbor
+
+if length(order) == number of nodes:
+    return order
+else:
+    cycle exists
 ```
 
-## Bellman-Ford — Handles Negative Weights
+## Union-Find
 
-```cpp
-vector<int> bellmanFord(int V, vector<tuple<int,int,int>>& edges, int src) {
-    vector<int> dist(V, INT_MAX);
-    dist[src] = 0;
+Sirve para mantener grupos conectados.
 
-    for (int i = 0; i < V - 1; i++) {
-        for (auto [u, v, w] : edges) {
-            if (dist[u] != INT_MAX && dist[u] + w < dist[v])
-                dist[v] = dist[u] + w;
-        }
-    }
-    // Check for negative cycles: run one more iteration
-    for (auto [u, v, w] : edges)
-        if (dist[u] != INT_MAX && dist[u] + w < dist[v])
-            dist[v] = INT_MIN;  // negative cycle reachable
+```text
+parent[x] = x for every x
 
-    return dist;
-}
+function find(x):
+    if parent[x] != x:
+        parent[x] = find(parent[x])
+    return parent[x]
+
+function union(a, b):
+    root_a = find(a)
+    root_b = find(b)
+
+    if root_a != root_b:
+        connect one root to the other
 ```
+
+## Dijkstra
+
+Sirve para shortest path con pesos no negativos.
+
+```text
+distance[start] = 0
+heap = [(0, start)]
+
+while heap is not empty:
+    current_distance, node = pop minimum
+
+    if current_distance is outdated:
+        continue
+
+    for each neighbor with weight:
+        new_distance = current_distance + weight
+        if new_distance < distance[neighbor]:
+            distance[neighbor] = new_distance
+            push (new_distance, neighbor)
+```
+
+## Como escoger
+
+| Pista | Patron |
+|---|---|
+| distancia minima sin pesos | BFS |
+| explorar todo un componente | DFS |
+| prerequisitos/dependencias | topological sort |
+| conectar grupos | Union-Find |
+| shortest path con pesos no negativos | Dijkstra |
+| grid de islas/caminos | BFS o DFS |

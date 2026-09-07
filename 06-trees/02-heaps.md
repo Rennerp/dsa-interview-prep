@@ -1,186 +1,79 @@
 # Heaps
 
-A heap is a complete binary tree where the parent is always larger (max-heap) or smaller (min-heap) than its children. Typically implemented as an array.
+Un heap es una estructura que permite obtener rapido el minimo o maximo.
 
-## Heap Array Representation
+## Tipos
 
-```
-Index:   0   1   2   3   4   5   6
-Value:  [10,  9,  8,  7,  6,  3,  2]
-         ^
-       root
+| Tipo | Te da rapido |
+|---|---|
+| Min-heap | elemento mas pequeno |
+| Max-heap | elemento mas grande |
 
-Parent of i:     (i-1)/2
-Left child of i: 2*i + 1
-Right child of i: 2*i + 2
-```
+Operaciones comunes:
 
-## Manual Max-Heap in C++
-
-```cpp
-class MaxHeap {
-    vector<int> data;
-
-    void bubbleUp(int i) {
-        while (i > 0) {
-            int parent = (i - 1) / 2;
-            if (data[parent] < data[i]) {
-                swap(data[parent], data[i]);
-                i = parent;
-            } else break;
-        }
-    }
-
-    void bubbleDown(int i) {
-        int n = data.size();
-        while (true) {
-            int largest = i;
-            int left = 2*i+1, right = 2*i+2;
-            if (left  < n && data[left]  > data[largest]) largest = left;
-            if (right < n && data[right] > data[largest]) largest = right;
-            if (largest == i) break;
-            swap(data[i], data[largest]);
-            i = largest;
-        }
-    }
-
-public:
-    void push(int val) { data.push_back(val); bubbleUp(data.size()-1); }
-
-    int top() { return data[0]; }
-
-    void pop() {
-        data[0] = data.back();
-        data.pop_back();
-        if (!data.empty()) bubbleDown(0);
-    }
-
-    bool empty() { return data.empty(); }
-    int size()   { return data.size(); }
-};
+```text
+push(value)      -> O(log n)
+peek()           -> O(1)
+pop()            -> O(log n)
 ```
 
-## STL priority_queue
+## Top K
 
-```cpp
-#include <queue>
+Para encontrar los `k` elementos mas grandes, puedes mantener un min-heap de tamano `k`.
 
-// Max-heap (default)
-priority_queue<int> maxPQ;
+```text
+heap = empty min_heap
 
-// Min-heap
-priority_queue<int, vector<int>, greater<int>> minPQ;
+for each value in nums:
+    push value into heap
 
-// Custom struct min-heap
-struct Task { int priority, id; };
-auto cmp = [](Task& a, Task& b){ return a.priority > b.priority; };  // min by priority
-priority_queue<Task, vector<Task>, decltype(cmp)> taskQueue(cmp);
+    if heap size > k:
+        pop smallest
+
+return values in heap
 ```
 
-## Heapify — O(n) Heap Construction
+Idea: si el heap tiene mas de `k`, eliminas el peor candidato.
 
-```cpp
-void heapify(vector<int>& arr) {
-    int n = arr.size();
-    // Start from last non-leaf and bubble down
-    for (int i = n/2 - 1; i >= 0; i--) {
-        // bubbleDown(arr, i, n)
-    }
-}
-// Building heap is O(n), not O(n log n)
+## Merge K Sorted Lists
+
+```text
+heap = empty min_heap
+
+for each list:
+    push first element with list id
+
+while heap is not empty:
+    value, list_id = pop minimum
+    append value to result
+
+    if that list has next element:
+        push next element
 ```
 
-## Key Heap Problems
+## Median From Stream
 
-### Kth Largest Element
+Usa dos heaps:
 
-```cpp
-// O(n log k) — min-heap of size k
-int findKthLargest(vector<int>& nums, int k) {
-    priority_queue<int, vector<int>, greater<int>> minPQ;
-    for (int x : nums) {
-        minPQ.push(x);
-        if (minPQ.size() > k) minPQ.pop();
-    }
-    return minPQ.top();
-}
+- max-heap para la mitad pequena;
+- min-heap para la mitad grande.
 
-// Alternative: O(n) average with nth_element
-nth_element(nums.begin(), nums.begin() + k - 1, nums.end(), greater<int>());
-return nums[k-1];
+```text
+add number to one heap
+rebalance so sizes differ by at most 1
+
+if both heaps have same size:
+    median = average of both tops
+else:
+    median = top of bigger heap
 ```
 
-### Top K Frequent Elements
+## Como reconocer heap
 
-```cpp
-vector<int> topKFrequent(vector<int>& nums, int k) {
-    unordered_map<int, int> freq;
-    for (int x : nums) freq[x]++;
-
-    // Min-heap of (frequency, value)
-    priority_queue<pair<int,int>, vector<pair<int,int>>, greater<>> pq;
-    for (auto& [val, cnt] : freq) {
-        pq.push({cnt, val});
-        if (pq.size() > k) pq.pop();
-    }
-
-    vector<int> result;
-    while (!pq.empty()) { result.push_back(pq.top().second); pq.pop(); }
-    return result;
-}
-```
-
-### Merge K Sorted Arrays
-
-```cpp
-vector<int> mergeKSorted(vector<vector<int>>& arrays) {
-    // (value, arrayIndex, elementIndex)
-    priority_queue<tuple<int,int,int>, vector<tuple<int,int,int>>, greater<>> pq;
-
-    for (int i = 0; i < arrays.size(); i++)
-        if (!arrays[i].empty())
-            pq.push({arrays[i][0], i, 0});
-
-    vector<int> result;
-    while (!pq.empty()) {
-        auto [val, arr, idx] = pq.top(); pq.pop();
-        result.push_back(val);
-        if (idx + 1 < arrays[arr].size())
-            pq.push({arrays[arr][idx+1], arr, idx+1});
-    }
-    return result;
-}
-```
-
-### Find Median from Data Stream
-
-```cpp
-class MedianFinder {
-    priority_queue<int> lower;                              // max-heap: lower half
-    priority_queue<int, vector<int>, greater<int>> upper;  // min-heap: upper half
-
-public:
-    void addNum(int num) {
-        lower.push(num);
-        upper.push(lower.top()); lower.pop();  // balance
-        if (lower.size() < upper.size()) {
-            lower.push(upper.top()); upper.pop();
-        }
-    }
-
-    double findMedian() {
-        if (lower.size() > upper.size()) return lower.top();
-        return (lower.top() + upper.top()) / 2.0;
-    }
-};
-```
-
-## Complexity
-
-| Operation | Binary Heap |
-|-----------|-------------|
-| Insert | O(log n) |
-| Delete max/min | O(log n) |
-| Peek max/min | O(1) |
-| Build from array | O(n) |
-| Search | O(n) |
+| Pista | Usa |
+|---|---|
+| top K | heap |
+| kth largest/smallest | heap |
+| siempre sacar minimo/maximo | heap |
+| combinar listas ordenadas | heap |
+| stream con prioridad | heap |

@@ -133,4 +133,4 @@ Bucket sort / pigeonhole principle: if n elements span range [min,max], at least
 
 ## Exercise 12: Implement Merge Sort [Medium]
 
-Implement merge sort from scratch. Verify it produces the same result as `std::sort` on 10 random arrays.
+Implement merge sort from scratch. Verify it produces the same result as your language's built-in sort on 10 random arrays.

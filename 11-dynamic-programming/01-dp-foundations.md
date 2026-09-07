@@ -1,209 +1,121 @@
 # Dynamic Programming
 
-## What is DP?
+DP sirve cuando un problema tiene subproblemas repetidos.
 
-DP solves problems by breaking them into **overlapping subproblems** and storing results to avoid recomputation.
+La pregunta clave:
 
-Two properties required:
-1. **Optimal substructure** — optimal solution contains optimal solutions to subproblems
-2. **Overlapping subproblems** — same subproblems recur many times
-
-## Two Approaches
-
-### Top-Down (Memoization) — Recursive + Cache
-
-```cpp
-// Fibonacci with memoization
-unordered_map<int, long long> memo;
-
-long long fib(int n) {
-    if (n <= 1) return n;
-    if (memo.count(n)) return memo[n];
-    return memo[n] = fib(n-1) + fib(n-2);
-}
+```text
+Estoy resolviendo la misma pregunta muchas veces?
 ```
 
-### Bottom-Up (Tabulation) — Iterative
+## Dos enfoques
 
-```cpp
-long long fib(int n) {
-    if (n <= 1) return n;
-    vector<long long> dp(n+1);
-    dp[0] = 0; dp[1] = 1;
-    for (int i = 2; i <= n; i++) dp[i] = dp[i-1] + dp[i-2];
-    return dp[n];
-}
+### Top-down
 
-// Space-optimized: only need last two values
-long long fibOpt(int n) {
-    if (n <= 1) return n;
-    long long a = 0, b = 1;
-    for (int i = 2; i <= n; i++) { long long c = a + b; a = b; b = c; }
-    return b;
-}
+Recursion + cache.
+
+```text
+memo = empty map
+
+function solve(state):
+    if state is base case:
+        return answer
+
+    if state is in memo:
+        return memo[state]
+
+    result = compute from smaller states
+    memo[state] = result
+    return result
 ```
 
-## 1D DP Problems
+### Bottom-up
 
-### Climbing Stairs
+Tabla desde casos pequenos hacia grandes.
 
-```cpp
-// How many ways to reach step n (take 1 or 2 steps at a time)?
-int climbStairs(int n) {
-    if (n <= 2) return n;
-    int a = 1, b = 2;
-    for (int i = 3; i <= n; i++) { int c = a + b; a = b; b = c; }
-    return b;
-}
+```text
+dp[base] = known answer
+
+for states from small to large:
+    dp[state] = compute from previous states
+
+return dp[target]
 ```
 
-### House Robber
+## Como disenar DP
 
-```cpp
-// Rob non-adjacent houses for max value
-int rob(vector<int>& nums) {
-    int prev2 = 0, prev1 = 0;
-    for (int x : nums) {
-        int curr = max(prev1, prev2 + x);
-        prev2 = prev1;
-        prev1 = curr;
-    }
-    return prev1;
-}
+1. Define el estado: que significa `dp[i]`?
+2. Define la transicion: como calculo `dp[i]`?
+3. Define casos base.
+4. Decide orden de calculo.
+5. Devuelve la respuesta correcta.
+
+## Climbing Stairs
+
+```text
+dp[i] = ways to reach step i
+
+dp[0] = 1
+dp[1] = 1
+
+for i from 2 to n:
+    dp[i] = dp[i - 1] + dp[i - 2]
 ```
 
-### Longest Increasing Subsequence (LIS)
+## House Robber
 
-```cpp
-// O(n²)
-int lis(vector<int>& nums) {
-    int n = nums.size();
-    vector<int> dp(n, 1);
-    int result = 1;
-    for (int i = 1; i < n; i++) {
-        for (int j = 0; j < i; j++)
-            if (nums[j] < nums[i]) dp[i] = max(dp[i], dp[j] + 1);
-        result = max(result, dp[i]);
-    }
-    return result;
-}
+```text
+dp[i] = max money considering houses 0..i
 
-// O(n log n) with patience sorting
-int lisOpt(vector<int>& nums) {
-    vector<int> tails;
-    for (int x : nums) {
-        auto it = lower_bound(tails.begin(), tails.end(), x);
-        if (it == tails.end()) tails.push_back(x);
-        else *it = x;
-    }
-    return tails.size();
-}
+dp[i] = max(
+    dp[i - 1],              // skip house i
+    dp[i - 2] + money[i]    // rob house i
+)
 ```
 
-## 2D DP Problems
+## Coin Change
 
-### Unique Paths
+```text
+dp[amount] = minimum coins needed for amount
 
-```cpp
-// Grid m×n, move only right or down, count paths from top-left to bottom-right
-int uniquePaths(int m, int n) {
-    vector<vector<int>> dp(m, vector<int>(n, 1));
-    for (int i = 1; i < m; i++)
-        for (int j = 1; j < n; j++)
-            dp[i][j] = dp[i-1][j] + dp[i][j-1];
-    return dp[m-1][n-1];
-}
+dp[0] = 0
+all other dp values = infinity
+
+for value from 1 to target:
+    for each coin:
+        if value - coin >= 0:
+            dp[value] = min(dp[value], dp[value - coin] + 1)
 ```
 
-### Longest Common Subsequence (LCS)
+## 2D DP
 
-```cpp
-int lcs(string a, string b) {
-    int m = a.size(), n = b.size();
-    vector<vector<int>> dp(m+1, vector<int>(n+1, 0));
-    for (int i = 1; i <= m; i++)
-        for (int j = 1; j <= n; j++)
-            dp[i][j] = (a[i-1] == b[j-1]) ? dp[i-1][j-1] + 1
-                                            : max(dp[i-1][j], dp[i][j-1]);
-    return dp[m][n];
-}
+Usa `dp[i][j]` cuando el estado depende de dos posiciones.
+
+Ejemplos:
+
+- dos strings;
+- grid;
+- elegir entre dos indices;
+- subsequences.
+
+Longest Common Subsequence:
+
+```text
+dp[i][j] = LCS length using first i chars of a and first j chars of b
+
+if a[i - 1] == b[j - 1]:
+    dp[i][j] = 1 + dp[i - 1][j - 1]
+else:
+    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
 ```
 
-### Edit Distance
+## Como reconocer DP
 
-```cpp
-int editDistance(string word1, string word2) {
-    int m = word1.size(), n = word2.size();
-    vector<vector<int>> dp(m+1, vector<int>(n+1));
-    for (int i = 0; i <= m; i++) dp[i][0] = i;
-    for (int j = 0; j <= n; j++) dp[0][j] = j;
-    for (int i = 1; i <= m; i++)
-        for (int j = 1; j <= n; j++)
-            dp[i][j] = (word1[i-1] == word2[j-1])
-                ? dp[i-1][j-1]
-                : 1 + min({dp[i-1][j], dp[i][j-1], dp[i-1][j-1]});
-    return dp[m][n];
-}
-```
-
-## Knapsack Patterns
-
-### 0/1 Knapsack
-
-```cpp
-// n items, each with weight and value. Capacity W. Maximize value.
-int knapsack(vector<int>& weights, vector<int>& values, int W) {
-    int n = weights.size();
-    vector<int> dp(W+1, 0);
-    for (int i = 0; i < n; i++)
-        for (int w = W; w >= weights[i]; w--)   // reverse to avoid reuse
-            dp[w] = max(dp[w], dp[w - weights[i]] + values[i]);
-    return dp[W];
-}
-```
-
-### Unbounded Knapsack (items can be reused)
-
-```cpp
-int unbounded(vector<int>& weights, vector<int>& values, int W) {
-    vector<int> dp(W+1, 0);
-    for (int w = 1; w <= W; w++)
-        for (int i = 0; i < weights.size(); i++)
-            if (weights[i] <= w)
-                dp[w] = max(dp[w], dp[w - weights[i]] + values[i]);
-    return dp[W];
-}
-```
-
-### Coin Change
-
-```cpp
-// Minimum coins to make amount
-int coinChange(vector<int>& coins, int amount) {
-    vector<int> dp(amount+1, INT_MAX);
-    dp[0] = 0;
-    for (int i = 1; i <= amount; i++)
-        for (int c : coins)
-            if (c <= i && dp[i-c] != INT_MAX)
-                dp[i] = min(dp[i], dp[i-c] + 1);
-    return dp[amount] == INT_MAX ? -1 : dp[amount];
-}
-
-// Number of ways to make amount
-int coinWays(vector<int>& coins, int amount) {
-    vector<int> dp(amount+1, 0);
-    dp[0] = 1;
-    for (int c : coins)
-        for (int i = c; i <= amount; i++)
-            dp[i] += dp[i-c];
-    return dp[amount];
-}
-```
-
-## DP Design Framework
-
-1. **Define state**: what does `dp[i]` (or `dp[i][j]`) represent?
-2. **Recurrence**: how does `dp[i]` relate to smaller subproblems?
-3. **Base case**: what are the smallest subproblem answers?
-4. **Direction**: fill bottom-up in the right order
-5. **Answer**: which cell contains the final answer?
+| Pista | DP probable |
+|---|---|
+| max/min number of ways | si |
+| contar formas | si |
+| elegir o no elegir | si |
+| subsequence | si |
+| grid paths | si |
+| recursion lenta con estados repetidos | si |

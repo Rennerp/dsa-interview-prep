@@ -1,175 +1,300 @@
 # Array Techniques
 
+Los arrays son la base de muchos problemas de DSA. La clave no es memorizar codigo, sino reconocer que tipo de recorrido necesitas.
+
+## Antes de patrones: recorrer y construir
+
+Muchos problemas Easy no necesitan una estructura de datos especial. Solo piden simular una regla.
+
+Antes de pensar en two pointers, sliding window o hashing, pregunta:
+
+```text
+Puedo resolverlo recorriendo una vez y construyendo una respuesta?
+```
+
+### Recorrer un input
+
+```text
+result = empty list
+
+for each value in nums:
+    if value passes condition:
+        append value to result
+
+return result
+```
+
+Usalo cuando el problema dice:
+
+- filtrar;
+- transformar;
+- construir un nuevo array;
+- contar mientras recorres.
+
+### Recorrer por indice
+
+```text
+result = empty list
+
+for i from 0 to length(nums) - 1:
+    value = nums[i]
+    append transformed value to result
+
+return result
+```
+
+Usa indice cuando necesitas:
+
+- posicion actual;
+- comparar con el anterior o siguiente;
+- leer dos arrays al mismo tiempo;
+- saltar posiciones.
+
+### Recorrer dos inputs
+
+```text
+i = 0
+j = 0
+result = empty list
+
+while i < length(a) or j < length(b):
+    if i < length(a):
+        append a[i] to result
+        i = i + 1
+
+    if j < length(b):
+        append b[j] to result
+        j = j + 1
+
+return result
+```
+
+Este patron sirve para problemas como "merge alternately": no estas optimizando nada, solo estas siguiendo una regla con cuidado.
+
+### Regla mental
+
+```text
+Si el enunciado dice "haz A, luego B, repite, y si sobra algo agregalo",
+probablemente necesitas indices + result.
+```
+
 ## Two Pointers
 
-Use two indices moving toward or away from each other. Eliminates a nested loop — turns O(n²) into O(n).
+Usa dos indices cuando el problema habla de pares, extremos, comparaciones o mover limites.
 
-### Opposite-direction (sorted array)
+### Punteros desde extremos
 
-```cpp
-// Two Sum II — find pair summing to target in sorted array
-vector<int> twoSum(vector<int>& nums, int target) {
-    int left = 0, right = nums.size() - 1;
-    while (left < right) {
-        int sum = nums[left] + nums[right];
-        if (sum == target) return {left + 1, right + 1};
-        else if (sum < target) left++;
-        else right--;
-    }
-    return {};
-}
+Sirve mucho cuando el array esta ordenado o cuando comparar extremos te dice que lado mover.
+
+Ejemplo: encontrar dos numeros que suman `target` en un array ordenado.
+
+```text
+left = 0
+right = length(nums) - 1
+
+while left < right:
+    sum = nums[left] + nums[right]
+
+    if sum == target:
+        return [left, right]
+
+    if sum < target:
+        left = left + 1
+    else:
+        right = right - 1
+
+return not_found
 ```
 
-### Same-direction (fast/slow)
+Idea clave:
 
-```cpp
-// Remove duplicates from sorted array in-place, return new length
-int removeDuplicates(vector<int>& nums) {
-    if (nums.empty()) return 0;
-    int slow = 0;
-    for (int fast = 1; fast < nums.size(); fast++) {
-        if (nums[fast] != nums[slow]) {
-            nums[++slow] = nums[fast];
-        }
-    }
-    return slow + 1;
-}
+- si la suma es pequena, necesitas un numero mas grande;
+- si la suma es grande, necesitas un numero mas pequeno.
+
+### Punteros misma direccion
+
+Sirve para compactar, filtrar o mantener una parte valida del array.
+
+Ejemplo: remover duplicados de un array ordenado.
+
+```text
+if nums is empty:
+    return 0
+
+slow = 0
+
+for fast from 1 to length(nums) - 1:
+    if nums[fast] != nums[slow]:
+        slow = slow + 1
+        nums[slow] = nums[fast]
+
+return slow + 1
 ```
+
+Idea clave:
+
+- `slow` marca donde termina la parte valida;
+- `fast` explora elementos nuevos.
 
 ## Sliding Window
 
-Maintain a window `[left, right]` that slides through the array. O(n) instead of O(n²) or O(n³).
+Usa una ventana cuando el problema pide un subarray o substring contiguo.
 
-### Fixed-size window
+Una ventana normalmente tiene:
 
-```cpp
-// Maximum sum subarray of size k
-int maxSumSubarray(vector<int>& nums, int k) {
-    int windowSum = 0;
-    for (int i = 0; i < k; i++) windowSum += nums[i];
+- `left`: inicio;
+- `right`: final;
+- algun estado interno, como suma, frecuencia o cantidad.
 
-    int maxSum = windowSum;
-    for (int i = k; i < nums.size(); i++) {
-        windowSum += nums[i] - nums[i - k];   // slide: add right, remove left
-        maxSum = max(maxSum, windowSum);
-    }
-    return maxSum;
-}
+### Ventana fija
+
+Sirve cuando el problema dice "de tamano k".
+
+Ejemplo: maxima suma de un subarray de tamano `k`.
+
+```text
+window_sum = sum of first k numbers
+best = window_sum
+
+for right from k to length(nums) - 1:
+    window_sum = window_sum + nums[right]
+    window_sum = window_sum - nums[right - k]
+    best = max(best, window_sum)
+
+return best
 ```
 
-### Variable-size window
+Idea clave:
 
-```cpp
-// Longest substring without repeating characters
-int lengthOfLongestSubstring(string s) {
-    unordered_map<char, int> freq;
-    int left = 0, maxLen = 0;
+- agregas el nuevo elemento;
+- quitas el elemento que salio de la ventana.
 
-    for (int right = 0; right < s.size(); right++) {
-        freq[s[right]]++;
-        while (freq[s[right]] > 1) {   // shrink window if invalid
-            freq[s[left]]--;
-            if (freq[s[left]] == 0) freq.erase(s[left]);
-            left++;
-        }
-        maxLen = max(maxLen, right - left + 1);
-    }
-    return maxLen;
-}
+### Ventana variable
+
+Sirve cuando la ventana debe crecer hasta volverse invalida y luego contraerse.
+
+Ejemplo: substring mas largo sin caracteres repetidos.
+
+```text
+left = 0
+best = 0
+frequency = empty map
+
+for right from 0 to length(s) - 1:
+    add s[right] to frequency
+
+    while s[right] appears more than once:
+        remove s[left] from frequency
+        left = left + 1
+
+    best = max(best, right - left + 1)
+
+return best
 ```
+
+Idea clave:
+
+- `right` expande;
+- `left` contrae hasta recuperar una ventana valida.
 
 ## Prefix Sums
 
-Precompute cumulative sums to answer range-sum queries in O(1).
+Usa prefix sums cuando necesitas calcular muchas sumas de rangos.
 
-```cpp
-// Build prefix sum array
-vector<int> buildPrefix(vector<int>& nums) {
-    int n = nums.size();
-    vector<int> prefix(n + 1, 0);
-    for (int i = 0; i < n; i++)
-        prefix[i + 1] = prefix[i] + nums[i];
-    return prefix;
-}
+Construccion:
 
-// Sum of nums[left..right] (inclusive, 0-indexed)
-int rangeSum(vector<int>& prefix, int left, int right) {
-    return prefix[right + 1] - prefix[left];
-}
+```text
+prefix[0] = 0
+
+for i from 0 to length(nums) - 1:
+    prefix[i + 1] = prefix[i] + nums[i]
 ```
 
-### Prefix sum + hash map: count subarrays with sum k
+Consulta de suma `left..right`:
 
-```cpp
-int subarraySum(vector<int>& nums, int k) {
-    unordered_map<int, int> count;
-    count[0] = 1;   // empty prefix
-    int sum = 0, result = 0;
-    for (int x : nums) {
-        sum += x;
-        result += count[sum - k];   // subarray [j..i] has sum k
-        count[sum]++;
-    }
-    return result;
-}
+```text
+range_sum = prefix[right + 1] - prefix[left]
 ```
 
-## Kadane's Algorithm — Maximum Subarray
+Idea clave:
 
-```cpp
-// O(n) time, O(1) space
-int maxSubArray(vector<int>& nums) {
-    int current = nums[0], best = nums[0];
-    for (int i = 1; i < nums.size(); i++) {
-        current = max(nums[i], current + nums[i]);  // extend or restart
-        best = max(best, current);
-    }
-    return best;
-}
+```text
+suma(left..right) = suma(0..right) - suma(0..left-1)
 ```
 
-## Cyclic Sort (1..n arrays)
+### Prefix sum + hash map
 
-When array contains numbers 1..n, place each number at index `num-1` in O(n).
+Sirve para contar subarrays con suma exacta `k`.
 
-```cpp
-void cyclicSort(vector<int>& nums) {
-    int i = 0;
-    while (i < nums.size()) {
-        int correct = nums[i] - 1;
-        if (nums[i] != nums[correct])
-            swap(nums[i], nums[correct]);
-        else
-            i++;
-    }
-}
+```text
+count_by_prefix = map with 0 -> 1
+current_sum = 0
+answer = 0
 
-// Find missing number after cyclic sort
-int findMissing(vector<int>& nums) {
-    cyclicSort(nums);
-    for (int i = 0; i < nums.size(); i++)
-        if (nums[i] != i + 1) return i + 1;
-    return nums.size() + 1;
-}
+for each number in nums:
+    current_sum = current_sum + number
+
+    needed = current_sum - k
+    answer = answer + count_by_prefix[needed]
+
+    count_by_prefix[current_sum] = count_by_prefix[current_sum] + 1
+
+return answer
 ```
 
-## Useful Tricks
+Idea clave:
 
-```cpp
-// INT_MIN / INT_MAX
-#include <climits>
-int mn = INT_MAX, mx = INT_MIN;
+- si `current_sum - old_prefix = k`, entonces hay un subarray que suma `k`;
+- por eso buscas `current_sum - k`.
 
-// Avoid overflow in mid calculation
-int mid = left + (right - left) / 2;   // NOT (left + right) / 2
+## Kadane's Algorithm
 
-// Check if index is valid
-0 <= i && i < n
+Sirve para encontrar la suma maxima de un subarray contiguo.
 
-// Modular arithmetic to wrap around
-int next = (i + 1) % n;
+```text
+current = nums[0]
+best = nums[0]
 
-// XOR trick: find single number in array where all others appear twice
-int single = 0;
-for (int x : nums) single ^= x;
+for i from 1 to length(nums) - 1:
+    current = max(nums[i], current + nums[i])
+    best = max(best, current)
+
+return best
 ```
+
+Idea clave:
+
+- en cada posicion decides si conviene extender el subarray anterior o empezar uno nuevo.
+
+## Cyclic Sort
+
+Sirve cuando el array contiene numeros dentro de un rango como `1..n` y cada numero tiene una posicion natural.
+
+```text
+i = 0
+
+while i < length(nums):
+    correct_index = nums[i] - 1
+
+    if nums[i] is not at correct_index:
+        swap nums[i] with nums[correct_index]
+    else:
+        i = i + 1
+```
+
+Idea clave:
+
+- el numero `x` deberia estar en la posicion `x - 1`;
+- si no esta ahi, lo intercambias.
+
+## Como escoger patron
+
+| Pista del problema | Patron probable |
+|---|---|
+| "construir resultado", "alternar", "agregar sobrantes" | recorrido con indices |
+| "array ordenado", "par", "dos valores" | Two pointers |
+| "subarray contiguo de tamano k" | Sliding window fija |
+| "substring/subarray mas largo/corto que cumple condicion" | Sliding window variable |
+| "muchas sumas de rangos" | Prefix sums |
+| "subarray con suma maxima" | Kadane |
+| "numeros 1..n", "missing", "duplicate" | Cyclic sort |

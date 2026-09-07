@@ -1,179 +1,228 @@
 # Hashing
 
-## Hash Map and Hash Set
+Hashing te permite guardar informacion para consultarla rapido.
 
-```cpp
-#include <unordered_map>
-#include <unordered_set>
+La idea principal:
 
-// Hash map — O(1) average insert/lookup/delete
-unordered_map<string, int> freq;
-freq["apple"]++;
-freq.count("apple");    // 1 if exists, 0 if not
-freq.find("apple");     // iterator, or .end() if not found
-freq.erase("apple");
-freq.size();
-
-// Iterate
-for (auto& [key, val] : freq) {
-    cout << key << ": " << val << "\n";
-}
-
-// Hash set — O(1) average membership test
-unordered_set<int> seen;
-seen.insert(5);
-seen.count(5);          // 1 if present
-seen.erase(5);
+```text
+En vez de buscar muchas veces recorriendo todo,
+guardo lo que ya vi en una estructura con busqueda rapida.
 ```
 
-## Ordered vs Unordered
+## Hash Set vs Hash Map
 
-```cpp
-// map — sorted keys, O(log n) operations
-map<string, int> ordered;
+### Hash set
 
-// unordered_map — hash-based, O(1) average, O(n) worst case
-unordered_map<string, int> hashed;
+Usa un set cuando solo necesitas saber si algo existe.
+
+```text
+seen = empty set
+
+for each value in nums:
+    if value is in seen:
+        return true
+
+    add value to seen
+
+return false
 ```
 
-Use `unordered_map` by default. Use `map` when you need sorted iteration or range queries.
+Ejemplos:
 
-## Custom Hash for Complex Keys
+- detectar duplicados;
+- saber si ya visitaste un nodo;
+- verificar si un complemento existe.
 
-```cpp
-// Pair hash
-struct PairHash {
-    size_t operator()(const pair<int,int>& p) const {
-        return hash<long long>()(((long long)p.first << 32) | (unsigned)p.second);
-    }
-};
-unordered_map<pair<int,int>, int, PairHash> grid;
+### Hash map
 
-// String hash (built-in)
-unordered_map<string, int> strMap;  // works out of the box
+Usa un map cuando necesitas asociar una clave con un valor.
 
-// Tuple hash (C++)
-struct TupleHash {
-    template <class T>
-    size_t operator()(const T& t) const {
-        auto h1 = hash<tuple_element_t<0,T>>{}(get<0>(t));
-        auto h2 = hash<tuple_element_t<1,T>>{}(get<1>(t));
-        return h1 ^ (h2 << 1);
-    }
-};
+```text
+frequency = empty map
+
+for each value in nums:
+    frequency[value] = frequency[value] + 1
 ```
 
-## Common Patterns
+Ejemplos:
 
-### Frequency Count
+- contar frecuencias;
+- guardar indice de un numero;
+- agrupar palabras;
+- contar prefijos.
 
-```cpp
-// Count word frequencies
-vector<string> words = {"apple","banana","apple","cherry","banana","apple"};
-unordered_map<string, int> freq;
-for (const auto& w : words) freq[w]++;
+## Complejidad
 
-// Find most common
-auto it = max_element(freq.begin(), freq.end(),
-    [](auto& a, auto& b){ return a.second < b.second; });
-cout << it->first << ": " << it->second << "\n";
+| Operacion | Promedio |
+|---|---:|
+| Insertar | O(1) |
+| Buscar | O(1) |
+| Borrar | O(1) |
+
+En peor caso puede ser O(n), pero para entrevistas normalmente se usa O(1) promedio salvo que el problema diga otra cosa.
+
+## Patron 1: Frequency Count
+
+Sirve cuando el problema pregunta por repeticiones, anagramas o cantidades.
+
+```text
+count = empty map
+
+for each item in collection:
+    count[item] = count[item] + 1
+
+return count
 ```
 
-### Two Sum
+Ejemplo mental:
 
-```cpp
-vector<int> twoSum(vector<int>& nums, int target) {
-    unordered_map<int,int> seen;  // value → index
-    for (int i = 0; i < nums.size(); i++) {
-        int complement = target - nums[i];
-        if (seen.count(complement)) return {seen[complement], i};
-        seen[nums[i]] = i;
-    }
-    return {};
-}
+```text
+["apple", "banana", "apple"]
+
+count:
+apple -> 2
+banana -> 1
 ```
 
-### Subarray Sum = K (Prefix Sum + Map)
+## Patron 2: Two Sum con complementos
 
-```cpp
-int subarraySum(vector<int>& nums, int k) {
-    unordered_map<int,int> prefixCount;
-    prefixCount[0] = 1;
-    int sum = 0, result = 0;
-    for (int x : nums) {
-        sum += x;
-        result += prefixCount[sum - k];
-        prefixCount[sum]++;
-    }
-    return result;
-}
+Problema:
+
+```text
+Dado nums y target, encontrar dos indices i, j tal que nums[i] + nums[j] = target.
 ```
 
-### Detect Duplicate Within K Distance
+Fuerza bruta:
 
-```cpp
-bool containsNearbyDuplicate(vector<int>& nums, int k) {
-    unordered_map<int,int> lastSeen;  // value → last index
-    for (int i = 0; i < nums.size(); i++) {
-        if (lastSeen.count(nums[i]) && i - lastSeen[nums[i]] <= k)
-            return true;
-        lastSeen[nums[i]] = i;
-    }
-    return false;
-}
+```text
+probar todos los pares -> O(n^2)
 ```
 
-### Group by Hash Key
+Mejora con hash map:
 
-```cpp
-// Group anagrams: key = sorted string
-vector<vector<string>> groupAnagrams(vector<string>& strs) {
-    unordered_map<string, vector<string>> groups;
-    for (const auto& s : strs) {
-        string key = s;
-        sort(key.begin(), key.end());
-        groups[key].push_back(s);
-    }
-    vector<vector<string>> result;
-    for (auto& [k, v] : groups) result.push_back(v);
-    return result;
-}
+```text
+seen = empty map  // value -> index
+
+for i from 0 to length(nums) - 1:
+    current = nums[i]
+    complement = target - current
+
+    if complement is in seen:
+        return [seen[complement], i]
+
+    seen[current] = i
 ```
 
-## Rolling Hash
+Idea clave:
 
-Used in Rabin-Karp, polynomial hashing, substring matching.
+- para cada numero, no buscas todos los demas;
+- preguntas si ya viste el numero que falta.
 
-```cpp
-// Polynomial rolling hash
-long long rollingHash(const string& s) {
-    const long long BASE = 31, MOD = 1e9 + 7;
-    long long h = 0, power = 1;
-    for (char c : s) {
-        h = (h + (c - 'a' + 1) * power) % MOD;
-        power = power * BASE % MOD;
-    }
-    return h;
-}
+Tiempo: O(n)
+
+Espacio: O(n)
+
+## Patron 3: Prefix Sum + Map
+
+Sirve para contar subarrays con suma exacta.
+
+Problema:
+
+```text
+Contar cuantos subarrays suman k.
 ```
 
-## Hash Collisions
+Idea:
 
-- Load factor > 0.75 triggers rehashing (doubles capacity)
-- Worst case O(n) if many keys collide to same bucket
-- In competitive programming: use custom hash or `map` to avoid anti-hash test cases
-
-```cpp
-// Custom hash to avoid worst-case attacks
-struct SafeHash {
-    static uint64_t splitmix64(uint64_t x) {
-        x += 0x9e3779b97f4a7c15; x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9;
-        x = (x ^ (x >> 27)) * 0x94d049bb133111eb; return x ^ (x >> 31);
-    }
-    size_t operator()(uint64_t x) const {
-        static const uint64_t FIXED_RANDOM = chrono::steady_clock::now().time_since_epoch().count();
-        return splitmix64(x + FIXED_RANDOM);
-    }
-};
-unordered_map<int, int, SafeHash> safe_map;
+```text
+current_sum - old_prefix = k
+old_prefix = current_sum - k
 ```
+
+Pseudocodigo:
+
+```text
+prefix_count = empty map
+prefix_count[0] = 1
+
+current_sum = 0
+answer = 0
+
+for each number in nums:
+    current_sum = current_sum + number
+
+    needed = current_sum - k
+    answer = answer + prefix_count[needed]
+
+    prefix_count[current_sum] = prefix_count[current_sum] + 1
+
+return answer
+```
+
+Idea clave:
+
+- guardas cuantas veces has visto cada suma acumulada;
+- cuando aparece `current_sum - k`, encontraste subarrays que terminan aqui.
+
+## Patron 4: Grouping
+
+Sirve cuando varios elementos deben caer en el mismo grupo.
+
+Ejemplo: agrupar anagramas.
+
+```text
+groups = empty map  // key -> list of words
+
+for each word in words:
+    key = sorted letters of word
+    add word to groups[key]
+
+return all groups
+```
+
+Idea clave:
+
+- conviertes cada elemento en una clave normalizada;
+- elementos con la misma clave pertenecen al mismo grupo.
+
+## Patron 5: Visited
+
+Sirve en grafos, arboles o busquedas para no procesar algo dos veces.
+
+```text
+visited = empty set
+
+function explore(node):
+    if node is in visited:
+        return
+
+    add node to visited
+
+    for each neighbor of node:
+        explore(neighbor)
+```
+
+Idea clave:
+
+- evita ciclos infinitos;
+- evita trabajo repetido.
+
+## Como reconocer hashing
+
+| Pista del problema | Usa |
+|---|---|
+| "duplicado" | set |
+| "frecuencia", "cuantas veces" | map |
+| "anagrama" | map o clave normalizada |
+| "ya visto" | set |
+| "complemento" | map |
+| "subarray sum equals k" | prefix sum + map |
+| "agrupar por propiedad" | map |
+
+## Errores comunes
+
+- Guardar el valor cuando necesitabas guardar el indice.
+- Insertar antes de revisar y usar el mismo elemento dos veces.
+- Olvidar inicializar `prefix_count[0] = 1`.
+- Confundir set con map.
+- No pensar en memoria: casi siempre pagas O(n) espacio.

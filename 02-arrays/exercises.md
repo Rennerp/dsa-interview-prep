@@ -1,5 +1,123 @@
 # Arrays — Exercises
 
+## Beginner 1: Build Array From Permutation [Easy]
+
+Dado un array `nums`, construye un nuevo array `answer` donde:
+
+```text
+answer[i] = nums[nums[i]]
+```
+
+Ejemplo:
+
+```text
+nums = [0,2,1,5,3,4]
+answer = [0,1,2,4,5,3]
+```
+
+### Como pensarlo
+
+Este problema es de recorrido por indice.
+
+```text
+result = empty list
+
+for i from 0 to length(nums) - 1:
+    append nums[nums[i]] to result
+
+return result
+```
+
+Patron: recorrer y construir.
+
+---
+
+## Beginner 2: Concatenation of Array [Easy]
+
+Dado `nums`, devuelve un nuevo array que sea `nums` seguido de `nums`.
+
+```text
+nums = [1,2,1]
+answer = [1,2,1,1,2,1]
+```
+
+Pseudocodigo:
+
+```text
+result = empty list
+
+for each value in nums:
+    append value to result
+
+for each value in nums:
+    append value to result
+
+return result
+```
+
+Patron: construir resultado.
+
+---
+
+## Beginner 3: Running Sum [Easy]
+
+Dado un array, devuelve la suma acumulada.
+
+```text
+nums = [1,2,3,4]
+answer = [1,3,6,10]
+```
+
+Pseudocodigo:
+
+```text
+running = 0
+result = empty list
+
+for each value in nums:
+    running = running + value
+    append running to result
+
+return result
+```
+
+Patron: recorrer + mantener estado.
+
+---
+
+## Beginner 4: Richest Customer Wealth [Easy]
+
+Dada una matriz `accounts`, donde cada fila representa un cliente y cada numero su dinero en un banco, devuelve la mayor suma por cliente.
+
+```text
+accounts = [
+    [1, 2, 3],
+    [3, 2, 1]
+]
+
+answer = 6
+```
+
+Pseudocodigo:
+
+```text
+best = 0
+
+for each customer in accounts:
+    total = 0
+
+    for each amount in customer:
+        total = total + amount
+
+    best = max(best, total)
+
+return best
+```
+
+Patron: nested traversal + mantener mejor valor.
+
+---
+
 ## Exercise 1: Two Sum [Easy]
 
 Given an unsorted array and a target, return indices of two numbers that add up to target. Each input has exactly one solution.

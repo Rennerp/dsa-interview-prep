@@ -1,162 +1,85 @@
 # Sorting Algorithms
 
-## Complexity Overview
+Ordenar cuesta, pero muchas veces simplifica el problema.
 
-| Algorithm | Best | Average | Worst | Space | Stable |
-|-----------|------|---------|-------|-------|--------|
-| Bubble Sort | O(n) | O(n²) | O(n²) | O(1) | Yes |
-| Selection Sort | O(n²) | O(n²) | O(n²) | O(1) | No |
-| Insertion Sort | O(n) | O(n²) | O(n²) | O(1) | Yes |
-| Merge Sort | O(n log n) | O(n log n) | O(n log n) | O(n) | Yes |
-| Quick Sort | O(n log n) | O(n log n) | O(n²) | O(log n) | No |
-| Heap Sort | O(n log n) | O(n log n) | O(n log n) | O(1) | No |
-| Counting Sort | O(n+k) | O(n+k) | O(n+k) | O(k) | Yes |
-| Radix Sort | O(nk) | O(nk) | O(nk) | O(n+k) | Yes |
+## Complejidad comun
 
-## Merge Sort — O(n log n) guaranteed
+| Algoritmo | Tiempo | Espacio | Uso |
+|---|---:|---:|---|
+| Bubble/Selection | O(n^2) | O(1) | aprender, casi nunca en entrevistas |
+| Insertion sort | O(n^2) | O(1) | arrays pequenos o casi ordenados |
+| Merge sort | O(n log n) | O(n) | ordenamiento estable |
+| Quick sort | O(n log n) promedio | O(log n) | general purpose |
+| Counting sort | O(n + k) | O(k) | enteros en rango pequeno |
 
-```cpp
-void merge(vector<int>& arr, int left, int mid, int right) {
-    vector<int> tmp(right - left + 1);
-    int i = left, j = mid + 1, k = 0;
-    while (i <= mid && j <= right)
-        tmp[k++] = (arr[i] <= arr[j]) ? arr[i++] : arr[j++];
-    while (i <= mid)  tmp[k++] = arr[i++];
-    while (j <= right) tmp[k++] = arr[j++];
-    for (int x = 0; x < tmp.size(); x++) arr[left + x] = tmp[x];
-}
+## Merge Sort
 
-void mergeSort(vector<int>& arr, int left, int right) {
-    if (left >= right) return;
-    int mid = left + (right - left) / 2;
-    mergeSort(arr, left, mid);
-    mergeSort(arr, mid + 1, right);
-    merge(arr, left, mid, right);
-}
+Divide y combina.
+
+```text
+function mergeSort(array):
+    if length(array) <= 1:
+        return array
+
+    left = mergeSort(first half)
+    right = mergeSort(second half)
+
+    return merge(left, right)
 ```
 
-**Use when:** Stable sort needed, linked lists, external sort (data doesn't fit in memory).
+Merge:
 
-## Quick Sort — O(n log n) average
+```text
+while both halves have elements:
+    take smaller front element
 
-```cpp
-int partition(vector<int>& arr, int left, int right) {
-    int pivot = arr[right];
-    int i = left - 1;
-    for (int j = left; j < right; j++) {
-        if (arr[j] <= pivot) swap(arr[++i], arr[j]);
-    }
-    swap(arr[++i], arr[right]);
-    return i;
-}
-
-void quickSort(vector<int>& arr, int left, int right) {
-    if (left >= right) return;
-    int p = partition(arr, left, right);
-    quickSort(arr, left, p - 1);
-    quickSort(arr, p + 1, right);
-}
-
-// Randomized pivot to avoid O(n²) worst case
-void quickSortRand(vector<int>& arr, int left, int right) {
-    if (left >= right) return;
-    int pivotIdx = left + rand() % (right - left + 1);
-    swap(arr[pivotIdx], arr[right]);
-    int p = partition(arr, left, right);
-    quickSortRand(arr, left, p - 1);
-    quickSortRand(arr, p + 1, right);
-}
+append remaining elements
 ```
 
-**Use when:** Average-case performance matters, in-place needed.
+## Quick Sort
 
-## Insertion Sort — O(n²), great for small/nearly sorted arrays
+Escoge un pivot y separa menores/mayores.
 
-```cpp
-void insertionSort(vector<int>& arr) {
-    for (int i = 1; i < arr.size(); i++) {
-        int key = arr[i], j = i - 1;
-        while (j >= 0 && arr[j] > key) {
-            arr[j + 1] = arr[j];
-            j--;
-        }
-        arr[j + 1] = key;
-    }
-}
+```text
+function quickSort(array):
+    if length(array) <= 1:
+        return array
+
+    pivot = choose element
+    less = elements < pivot
+    equal = elements == pivot
+    greater = elements > pivot
+
+    return quickSort(less) + equal + quickSort(greater)
 ```
 
-## Counting Sort — O(n+k), for integers in small range
+## Counting Sort
 
-```cpp
-void countingSort(vector<int>& arr, int maxVal) {
-    vector<int> count(maxVal + 1, 0);
-    for (int x : arr) count[x]++;
-    int idx = 0;
-    for (int v = 0; v <= maxVal; v++)
-        while (count[v]--) arr[idx++] = v;
-}
+Sirve cuando los valores son enteros en un rango pequeno.
+
+```text
+count = array of zeros with size max_value + 1
+
+for each value in nums:
+    count[value] = count[value] + 1
+
+result = empty list
+
+for value from 0 to max_value:
+    repeat count[value] times:
+        append value to result
 ```
 
-## STL Sort
+## Cuando ordenar ayuda
 
-```cpp
-#include <algorithm>
+| Pista | Por que ordenar ayuda |
+|---|---|
+| pares/triples | permite two pointers |
+| intervalos | permite procesar por inicio/fin |
+| duplicados | quedan juntos |
+| kth element | permite seleccionar por posicion |
+| comparar strings/numeros | normaliza el orden |
 
-vector<int> v = {5, 2, 8, 1};
-sort(v.begin(), v.end());                               // ascending
-sort(v.begin(), v.end(), greater<int>());               // descending
-sort(v.begin(), v.end(), [](int a, int b){ return a > b; }); // custom
+## Tradeoff
 
-stable_sort(v.begin(), v.end());   // preserves relative order of equals
-
-// Sort by multiple keys
-sort(people.begin(), people.end(), [](const Person& a, const Person& b) {
-    if (a.age != b.age) return a.age < b.age;
-    return a.name < b.name;
-});
-
-// Partial sort — get smallest k elements sorted
-partial_sort(v.begin(), v.begin() + k, v.end());
-
-// nth_element — O(n) average, puts kth element in place
-nth_element(v.begin(), v.begin() + k, v.end());
-```
-
-## Counting Inversions (Merge Sort variation)
-
-An inversion is a pair `(i, j)` where `i < j` but `arr[i] > arr[j]`.
-
-```cpp
-long long mergeCount(vector<int>& arr, int left, int right) {
-    if (left >= right) return 0;
-    int mid = (left + right) / 2;
-    long long count = mergeCount(arr, left, mid) + mergeCount(arr, mid+1, right);
-
-    vector<int> tmp;
-    int i = left, j = mid + 1;
-    while (i <= mid && j <= right) {
-        if (arr[i] <= arr[j]) {
-            tmp.push_back(arr[i++]);
-        } else {
-            count += mid - i + 1;   // all remaining left elements form inversions
-            tmp.push_back(arr[j++]);
-        }
-    }
-    while (i <= mid)  tmp.push_back(arr[i++]);
-    while (j <= right) tmp.push_back(arr[j++]);
-    for (int x = 0; x < tmp.size(); x++) arr[left+x] = tmp[x];
-    return count;
-}
-```
-
-## When to Use Which Sort
-
-| Situation | Best Choice |
-|-----------|-------------|
-| General purpose | `std::sort` (introsort) |
-| Need stable sort | `std::stable_sort` (merge sort) |
-| Nearly sorted | Insertion sort |
-| Small range integers | Counting sort |
-| Large integers, many digits | Radix sort |
-| Linked list | Merge sort |
-| Find kth element | `std::nth_element` |
+Ordenar normalmente cuesta O(n log n). Vale la pena si despues puedes evitar una busqueda O(n^2).

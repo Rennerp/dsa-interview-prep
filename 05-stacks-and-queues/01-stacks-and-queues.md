@@ -2,200 +2,108 @@
 
 ## Stack
 
-LIFO — Last In, First Out.
+Un stack es LIFO: el ultimo en entrar es el primero en salir.
 
-```cpp
-#include <stack>
-stack<int> stk;
+Operaciones:
 
-stk.push(1);     // [1]
-stk.push(2);     // [1, 2]
-stk.push(3);     // [1, 2, 3]
-stk.top();       // 3
-stk.pop();       // removes 3
-stk.size();      // 2
-stk.empty();     // false
+```text
+push(value)
+top()
+pop()
+is_empty()
 ```
 
-### Classic Uses
+Usalo cuando necesitas recordar el ultimo elemento pendiente.
 
-- Function call stack / recursion simulation
-- Balanced parentheses
-- Undo/redo
-- Monotonic stack problems
+## Valid Parentheses
 
-### Balanced Parentheses
+```text
+stack = empty stack
+matching = map of closing -> opening
 
-```cpp
-bool isValid(string s) {
-    stack<char> stk;
-    unordered_map<char,char> match = {{')', '('}, {']', '['}, {'}', '{'}};
-    for (char c : s) {
-        if (c == '(' || c == '[' || c == '{') {
-            stk.push(c);
-        } else {
-            if (stk.empty() || stk.top() != match[c]) return false;
-            stk.pop();
-        }
-    }
-    return stk.empty();
-}
+for each char in s:
+    if char is opening bracket:
+        push char
+    else:
+        if stack is empty:
+            return false
+        if top of stack != matching[char]:
+            return false
+        pop
+
+return stack is empty
 ```
 
-### Monotonic Stack
+## Monotonic Stack
 
-Maintains a stack in increasing or decreasing order. Used for "next greater/smaller element" problems.
+Mantiene elementos en orden creciente o decreciente para encontrar "next greater" o "next smaller".
 
-```cpp
-// Next Greater Element for each position
-vector<int> nextGreater(vector<int>& nums) {
-    int n = nums.size();
-    vector<int> result(n, -1);
-    stack<int> stk;   // stack of indices
+```text
+stack = empty stack of indices
+answer = array filled with default value
 
-    for (int i = 0; i < n; i++) {
-        while (!stk.empty() && nums[stk.top()] < nums[i]) {
-            result[stk.top()] = nums[i];
-            stk.pop();
-        }
-        stk.push(i);
-    }
-    return result;
-}
+for i from 0 to n - 1:
+    while stack is not empty and nums[i] is greater than nums[stack.top]:
+        index = pop stack
+        answer[index] = nums[i]
 
-// Largest Rectangle in Histogram
-int largestRectangle(vector<int>& heights) {
-    stack<int> stk;
-    int maxArea = 0;
-    heights.push_back(0);   // sentinel
-
-    for (int i = 0; i < heights.size(); i++) {
-        while (!stk.empty() && heights[stk.top()] > heights[i]) {
-            int h = heights[stk.top()]; stk.pop();
-            int w = stk.empty() ? i : i - stk.top() - 1;
-            maxArea = max(maxArea, h * w);
-        }
-        stk.push(i);
-    }
-    return maxArea;
-}
+    push i
 ```
 
 ## Queue
 
-FIFO — First In, First Out.
+Una queue es FIFO: el primero en entrar es el primero en salir.
 
-```cpp
-#include <queue>
-queue<int> q;
+Operaciones:
 
-q.push(1);    // [1]
-q.push(2);    // [1, 2]
-q.push(3);    // [1, 2, 3]
-q.front();    // 1
-q.back();     // 3
-q.pop();      // removes 1
-q.size();     // 2
-q.empty();    // false
+```text
+enqueue(value)
+front()
+dequeue()
+is_empty()
 ```
 
-### Deque (Double-ended Queue)
+Usala en BFS o procesamiento por orden de llegada.
 
-```cpp
-#include <deque>
-deque<int> dq;
+## Deque
 
-dq.push_front(1);
-dq.push_back(2);
-dq.front();       // 1
-dq.back();        // 2
-dq.pop_front();
-dq.pop_back();
+Un deque permite agregar y quitar por ambos extremos.
+
+Sirve para sliding window maximum.
+
+```text
+deque = empty deque of indices
+answer = empty list
+
+for right from 0 to n - 1:
+    while deque is not empty and deque.front is outside window:
+        remove front
+
+    while deque is not empty and nums[deque.back] <= nums[right]:
+        remove back
+
+    add right to back
+
+    if window has size k:
+        append nums[deque.front] to answer
 ```
 
-### Sliding Window Maximum (Monotonic Deque)
+## Priority Queue / Heap
 
-```cpp
-vector<int> maxSlidingWindow(vector<int>& nums, int k) {
-    deque<int> dq;   // stores indices, front = max index
-    vector<int> result;
+Un heap te permite sacar rapidamente el minimo o maximo.
 
-    for (int i = 0; i < nums.size(); i++) {
-        // Remove indices outside the window
-        while (!dq.empty() && dq.front() < i - k + 1) dq.pop_front();
-        // Remove indices whose values are less than nums[i]
-        while (!dq.empty() && nums[dq.back()] < nums[i]) dq.pop_back();
+Usalo para:
 
-        dq.push_back(i);
-        if (i >= k - 1) result.push_back(nums[dq.front()]);
-    }
-    return result;
-}
-```
+- top K;
+- merge de listas ordenadas;
+- scheduling;
+- median from stream.
 
-## Priority Queue (Heap)
+## Como escoger estructura
 
-```cpp
-// Max-heap (default)
-priority_queue<int> maxPQ;
-maxPQ.push(3); maxPQ.push(1); maxPQ.push(4);
-maxPQ.top();   // 4
-
-// Min-heap
-priority_queue<int, vector<int>, greater<int>> minPQ;
-
-// Custom comparator
-auto cmp = [](pair<int,int>& a, pair<int,int>& b) {
-    return a.second > b.second;  // min-heap by second element
-};
-priority_queue<pair<int,int>, vector<pair<int,int>>, decltype(cmp)> pq(cmp);
-```
-
-### K Largest / Smallest Elements
-
-```cpp
-// K largest: use min-heap of size k
-vector<int> kLargest(vector<int>& nums, int k) {
-    priority_queue<int, vector<int>, greater<int>> minPQ;
-    for (int x : nums) {
-        minPQ.push(x);
-        if (minPQ.size() > k) minPQ.pop();
-    }
-    vector<int> result;
-    while (!minPQ.empty()) { result.push_back(minPQ.top()); minPQ.pop(); }
-    return result;
-}
-```
-
-## Stack-based Queue Implementation
-
-```cpp
-class MyQueue {
-    stack<int> in, out;
-    void transfer() {
-        if (out.empty())
-            while (!in.empty()) { out.push(in.top()); in.pop(); }
-    }
-public:
-    void push(int x) { in.push(x); }
-    int pop()   { transfer(); int v = out.top(); out.pop(); return v; }
-    int peek()  { transfer(); return out.top(); }
-    bool empty(){ return in.empty() && out.empty(); }
-};
-```
-
-## Min Stack
-
-```cpp
-class MinStack {
-    stack<int> stk, minStk;
-public:
-    void push(int val) {
-        stk.push(val);
-        minStk.push(minStk.empty() ? val : min(val, minStk.top()));
-    }
-    void pop()     { stk.pop(); minStk.pop(); }
-    int top()      { return stk.top(); }
-    int getMin()   { return minStk.top(); }
-};
-```
+| Necesitas | Usa |
+|---|---|
+| ultimo pendiente | stack |
+| orden de llegada | queue |
+| max/min por ventana | deque |
+| top K o prioridad | heap |

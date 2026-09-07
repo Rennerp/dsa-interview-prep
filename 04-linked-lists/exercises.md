@@ -112,7 +112,7 @@ Merge k sorted linked lists into one sorted list.
 <details>
 <summary>Hint</summary>
 
-Use a min-heap (priority_queue) seeded with all k heads. Pop min, add to result, push its next.  
+Use a min-heap seeded with all k heads. Pop min, add to result, push its next.  
 O(N log k) where N = total nodes.
 
 </details>

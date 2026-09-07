@@ -57,7 +57,7 @@ Design a store that supports:
 <details>
 <summary>Hint</summary>
 
-`unordered_map<string, vector<pair<int,string>>>`. Binary search on timestamps.
+Use a map from key to a list of timestamped values. Binary search on timestamps.
 
 </details>
 

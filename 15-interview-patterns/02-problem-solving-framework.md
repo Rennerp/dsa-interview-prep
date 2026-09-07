@@ -1,171 +1,194 @@
 # Problem-Solving Framework
 
-## The 5-Step Interview Process
+Usa este framework para resolver problemas sin depender de un lenguaje especifico.
 
-### Step 1: Understand (3–5 min)
+La meta es ordenar tu pensamiento:
 
-Before writing any code, clarify the problem completely.
-
-**Questions to ask:**
-- What is the input type, size, and constraints?
-- Can the input be empty? Negative? Have duplicates?
-- Is the array sorted?
-- What should I return on edge cases?
-- Are there memory constraints?
-
-**Example:** For "Two Sum":
-- Are all numbers distinct? (Affects approach)
-- Is there always exactly one solution?
-- Can I use O(n) extra space?
-
----
-
-### Step 2: Examples (2–3 min)
-
-Work through 2–3 examples manually. Include an edge case.
-
-```
-Input: [2, 7, 11, 15], target = 9
-Walk through: 2 → need 7 → found at index 1 → return [0, 1]
-
-Edge: [3, 3], target = 6 → [0, 1] (same value, different indices)
+```text
+entender -> ejemplos -> fuerza bruta -> patron -> codigo -> prueba
 ```
 
----
+## Step 1: Understand
 
-### Step 3: Brute Force First
+Antes de escribir codigo, aclara que pide el problema.
 
-State the naive solution and its complexity out loud. This shows your thought process even if you don't code it.
+Preguntas utiles:
 
-"Brute force: try all pairs → O(n²) time, O(1) space."
+- Que debo devolver exactamente?
+- El input puede estar vacio?
+- Hay duplicados?
+- El input esta ordenado?
+- Puedo modificar el input?
+- Hay limites de tiempo o memoria?
 
-Then ask: "Can I do better?"
+Plantilla:
 
----
-
-### Step 4: Optimize
-
-Apply the pattern that fits. State the approach before coding.
-
-"I'll use a hash map to store seen values. For each number, I check if `target - num` exists. This is O(n) time and O(n) space."
-
-**Common optimizations:**
-- O(n²) → O(n log n): sort + two pointers
-- O(n²) → O(n): hash map, sliding window, prefix sums
-- O(n log n) → O(n): counting sort (if range is small)
-- O(2ⁿ) DP → O(n²) DP: memoize
-
----
-
-### Step 5: Code + Test
-
-Write clean code, then trace through your examples.
-
-```cpp
-vector<int> twoSum(vector<int>& nums, int target) {
-    unordered_map<int, int> seen;
-    for (int i = 0; i < nums.size(); i++) {
-        int complement = target - nums[i];
-        if (seen.count(complement))
-            return {seen[complement], i};
-        seen[nums[i]] = i;
-    }
-    return {};  // guaranteed to have a solution
-}
+```text
+Dado ____, debo devolver ____.
+Restricciones importantes: ____.
 ```
 
-**Test trace:**
-- i=0: nums[0]=2, need 7, not in map, add {2:0}
-- i=1: nums[1]=7, need 2, found at index 0 → return [0,1] ✓
+## Step 2: Examples
 
----
+Haz 2 o 3 ejemplos a mano.
 
-## Communicating Complexity
+Incluye:
 
-Always state **both** time and space:
+- caso normal;
+- caso pequeno;
+- caso borde.
 
-> "This solution is O(n) time because we iterate once through the array, and O(n) space because the hash map can hold up to n entries."
+Ejemplo para Two Sum:
 
-If you optimize space:
-> "We can reduce to O(1) space by... with a trade-off of O(n log n) time because..."
+```text
+nums = [2, 7, 11, 15]
+target = 9
 
----
-
-## Handling Stuck Moments
-
-1. **Restate the problem** in your own words — often reveals a missed constraint
-2. **Try a smaller example** — n=1, n=2, n=3
-3. **Think about the decision tree** — what choices do I have at each step?
-4. **Think backwards** — what would the answer look like? Can I build toward it?
-5. **Ask yourself**: "Is there a data structure that makes this operation O(1)?"
-6. **State what you know**: "I know the answer must be in [lo, hi]..."
-
----
-
-## Common C++ Interview Utilities
-
-```cpp
-#include <bits/stdc++.h>  // includes everything (competitive only)
-
-// Integer limits
-INT_MIN, INT_MAX, LONG_MIN, LONG_MAX
-
-// Sort
-sort(v.begin(), v.end());
-sort(v.begin(), v.end(), greater<int>());
-sort(v.begin(), v.end(), [](auto& a, auto& b){ ... });
-
-// Accumulate sum
-accumulate(v.begin(), v.end(), 0);
-
-// Min/max element
-*min_element(v.begin(), v.end());
-*max_element(v.begin(), v.end());
-
-// Reverse
-reverse(v.begin(), v.end());
-
-// Binary search
-lower_bound(v.begin(), v.end(), x);
-upper_bound(v.begin(), v.end(), x);
-binary_search(v.begin(), v.end(), x);
-
-// String → int / int → string
-stoi("42"); stod("3.14"); to_string(42);
-
-// Lambda in-place
-auto fn = [&](int x) { return x * 2; };
+2 necesita 7
+7 existe
+respuesta = [0, 1]
 ```
 
----
+Caso borde:
 
-## Red Flags to Avoid
+```text
+nums = [3, 3]
+target = 6
 
-| Anti-Pattern | Fix |
-|--------------|-----|
-| Code before understanding | Ask clarifying questions first |
-| Jumping straight to complex solution | State brute force first |
-| Silent coding | Talk through your thinking aloud |
-| Not testing | Trace through an example after coding |
-| `int` overflow | Use `long long` or check constraints |
-| Off-by-one in binary search | Use the `left <= right` template consistently |
-| Forgetting null checks in trees/lists | Always check `if (!root)` / `if (!head)` |
-| Mutating input without asking | Ask "can I modify the input?" |
+respuesta = [0, 1]
+```
 
----
+## Step 3: Brute Force
 
-## Practice Routine
+Siempre escribe la fuerza bruta primero.
 
-**Daily (45–60 min):**
-1. Pick 2 problems: one Easy (warm-up), one Medium (main)
-2. Time yourself: 5 min understand, 25 min solve, 10 min review
-3. Read editorial even if you solved it — there's often a better approach
+Ejemplo:
 
-**Weekly review:**
-- Re-solve problems you struggled with
-- Categorize by pattern: which patterns are your weak spots?
+```text
+Probar todos los pares.
+Tiempo: O(n^2)
+Espacio: O(1)
+```
 
-**Target before interview:**
-- 75+ problems across all major patterns
-- Internalize the 15 core patterns without hints
-- Can write BFS, DFS, binary search, DP from memory
+Esto ayuda porque te muestra que operacion estas repitiendo demasiado.
+
+## Step 4: Optimize
+
+Pregunta:
+
+```text
+Que busco, recalculo o comparo una y otra vez?
+```
+
+Luego elige un patron.
+
+| Problema repetido | Patron probable |
+|---|---|
+| Construir una respuesta paso a paso con reglas simples | Simulation |
+| Buscar si un valor existe | Hash set/map |
+| Comparar pares en array ordenado | Two pointers |
+| Trabajar con subarray contiguo | Sliding window |
+| Sumar rangos muchas veces | Prefix sums |
+| Explorar niveles | BFS |
+| Explorar caminos/profundidad | DFS |
+| Recalcular subproblemas | Dynamic programming |
+| Elegir y deshacer decisiones | Backtracking |
+| Buscar limite minimo/maximo valido | Binary search on answer |
+
+Frase recomendada:
+
+```text
+Voy a usar ____ porque necesito ____.
+```
+
+## Step 5: Pseudocode
+
+Antes del lenguaje final, escribe pseudocodigo.
+
+Ejemplo de Two Sum:
+
+```text
+seen = empty map
+
+for each index i and value x in nums:
+    complement = target - x
+
+    if complement exists in seen:
+        return [seen[complement], i]
+
+    seen[x] = i
+```
+
+Complejidad:
+
+```text
+Tiempo: O(n), porque recorremos el array una vez.
+Espacio: O(n), porque el map puede guardar hasta n valores.
+```
+
+## Step 6: Code
+
+Ahora traduce el pseudocodigo a tu lenguaje.
+
+Checklist:
+
+- Maneja casos borde.
+- Usa nombres claros.
+- Mantiene una idea por bloque.
+- No optimices antes de que funcione.
+- Escribe complejidad al final.
+
+## Step 7: Test
+
+Traza tu solucion con ejemplos.
+
+```text
+i = 0, x = 2, complement = 7, seen = {}
+7 no existe, guardar 2 -> 0
+
+i = 1, x = 7, complement = 2, seen = {2 -> 0}
+2 existe, devolver [0, 1]
+```
+
+Prueba tambien:
+
+- input minimo;
+- duplicados;
+- valores negativos si aplican;
+- caso donde no existe respuesta si el problema lo permite.
+
+## Cuando te atasques
+
+Haz esto en orden:
+
+1. Reescribe el problema en una frase.
+2. Reduce el input a 2 o 3 elementos.
+3. Escribe fuerza bruta aunque sea mala.
+4. Identifica que se repite.
+5. Mira la tabla de patrones.
+6. Lee una pista pequena.
+7. Reescribe la solucion con tus palabras.
+
+## Red flags
+
+| Problema | Correccion |
+|---|---|
+| Saltar directo a codigo | Escribe ejemplos primero |
+| Memorizar una solucion | Explica el patron |
+| No decir complejidad | Cierra con tiempo y espacio |
+| Ignorar casos borde | Prueba minimo, vacio, duplicados |
+| Copiar editorial | Rehacer al dia siguiente sin mirar |
+
+## Nota importante
+
+El lenguaje importa menos que el razonamiento.
+
+Para aprender DSA, este orden suele funcionar mejor:
+
+```text
+idea en palabras
+-> pseudocodigo
+-> implementacion en tu lenguaje
+-> prueba manual
+-> complejidad
+```

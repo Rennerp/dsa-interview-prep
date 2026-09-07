@@ -1,57 +1,125 @@
 # DSA Interview Prep
 
-A complete data structures and algorithms curriculum oriented toward technical interviews (FAANG/top-tier).
+Repositorio personal para aprender **Data Structures & Algorithms (DSA)** desde cero, con una ruta progresiva y ejercicios orientados a entrevistas tecnicas.
 
-## How to Use
+La prioridad de este repo no es memorizar soluciones. La prioridad es aprender a reconocer patrones, explicar el razonamiento y resolver problemas sin sentirse perdido.
 
-- Each module has a concept file and an `exercises.md` with real interview-style problems.
-- Problems are tagged with difficulty: `[Easy]`, `[Medium]`, `[Hard]`.
-- All code examples are in C++17.
+## Empieza aqui
 
-## Modules
+Si DSA te cuesta, sigue este orden:
 
-| # | Module | Key Topics |
-|---|--------|-----------|
-| 01 | [Complexity](./01-complexity/) | Big-O, time/space analysis |
-| 02 | [Arrays](./02-arrays/) | Two pointers, sliding window, prefix sums |
-| 03 | [Strings](./03-strings/) | Pattern matching, manipulation |
-| 04 | [Linked Lists](./04-linked-lists/) | Singly/doubly, Floyd's cycle, merge |
-| 05 | [Stacks & Queues](./05-stacks-and-queues/) | Monotonic stack, deque tricks |
-| 06 | [Trees](./06-trees/) | BST, traversals, heaps |
-| 07 | [Graphs](./07-graphs/) | BFS, DFS, Dijkstra, Union-Find |
-| 08 | [Hashing](./08-hashing/) | Hash maps, sets, collision |
-| 09 | [Sorting](./09-sorting/) | Merge sort, quick sort, counting sort |
-| 10 | [Recursion & Backtracking](./10-recursion-and-backtracking/) | Subsets, permutations, N-Queens |
-| 11 | [Dynamic Programming](./11-dynamic-programming/) | Memoization, tabulation, patterns |
-| 12 | [Greedy](./12-greedy/) | Intervals, activity selection |
-| 13 | [Binary Search](./13-binary-search/) | Classic and on-answer variations |
-| 14 | [Tries](./14-tries/) | Prefix trees, autocomplete |
-| 15 | [Interview Patterns](./15-interview-patterns/) | Cheatsheet, problem-solving framework |
+1. Lee [00-start-here/README.md](./00-start-here/README.md).
+2. Practica primero [00-start-here/basic-mechanics.md](./00-start-here/basic-mechanics.md).
+3. Usa el ciclo de estudio de [00-start-here/problem-solving-loop.md](./00-start-here/problem-solving-loop.md).
+4. Marca avance en [00-start-here/progress-tracker.md](./00-start-here/progress-tracker.md).
+5. Cuando resuelvas un problema, copia la estructura de [templates/problem-notes.md](./templates/problem-notes.md).
+6. Guarda tus soluciones en `solutions/` usando carpetas por modulo.
 
-## Recommended Study Order
+## Como estudiar cada modulo
 
-**Week 1–2:** 01 → 02 → 03 → 08  
-**Week 3–4:** 04 → 05 → 13 → 09  
-**Week 5–6:** 06 → 07  
-**Week 7–8:** 10 → 11  
-**Week 9+:** 12 → 14 → 15 (review all patterns)
+Para cada tema, no saltes directo a los problemas dificiles.
 
-## Complexity Cheatsheet
+1. **Entiende el concepto:** lee el archivo `01-*.md`.
+2. **Copia la idea base:** reescribe el algoritmo en pseudocodigo una vez.
+3. **Resuelve 2 Easy:** sin presion de tiempo.
+4. **Resuelve 2 Medium:** usando pistas si te trabas mas de 20 minutos.
+5. **Resume el patron:** escribe en tus palabras cuando se usa.
+6. **Repite despues:** vuelve al mismo problema 2 o 3 dias despues.
 
-| Structure | Access | Search | Insert | Delete |
-|-----------|--------|--------|--------|--------|
+## Ruta recomendada
+
+### Nivel 0: Fundamentos
+
+| Orden | Modulo | Objetivo |
+|---|---|---|
+| 00 | [Start Here](./00-start-here/) | Dominar mecanicas basicas: recorrer, construir, contar, manejar limites |
+| 01 | [Complexity](./01-complexity/) | Entender tiempo, espacio y por que una solucion escala mejor que otra |
+| 02 | [Arrays](./02-arrays/) | Practicar recorridos simples antes de two pointers, sliding window, prefix sums y Kadane |
+| 08 | [Hashing](./08-hashing/) | Aprender a cambiar busquedas O(n) por consultas O(1) promedio |
+| 03 | [Strings](./03-strings/) | Construir strings con indices antes de aplicar hashing y ventanas |
+
+### Nivel 1: Estructuras lineales
+
+| Orden | Modulo | Objetivo |
+|---|---|---|
+| 04 | [Linked Lists](./04-linked-lists/) | Dominar punteros, dummy nodes y fast/slow pointers |
+| 05 | [Stacks & Queues](./05-stacks-and-queues/) | Reconocer LIFO/FIFO, monotonic stack y monotonic deque |
+| 13 | [Binary Search](./13-binary-search/) | Pensar en rangos, condiciones monotomas y limites |
+| 09 | [Sorting](./09-sorting/) | Saber cuando ordenar simplifica el problema |
+
+### Nivel 2: Estructuras jerarquicas y grafos
+
+| Orden | Modulo | Objetivo |
+|---|---|---|
+| 06 | [Trees](./06-trees/) | Recorrer arboles con DFS/BFS y entender BST/heaps |
+| 07 | [Graphs](./07-graphs/) | Modelar relaciones con BFS, DFS, topological sort y Union-Find |
+
+### Nivel 3: Patrones avanzados
+
+| Orden | Modulo | Objetivo |
+|---|---|---|
+| 10 | [Recursion & Backtracking](./10-recursion-and-backtracking/) | Construir soluciones por decision/undo |
+| 11 | [Dynamic Programming](./11-dynamic-programming/) | Aprender estados, transiciones y memoizacion |
+| 12 | [Greedy](./12-greedy/) | Identificar decisiones locales que producen optimo global |
+| 14 | [Tries](./14-tries/) | Resolver problemas de prefijos y busqueda por caracteres |
+| 15 | [Interview Patterns](./15-interview-patterns/) | Repasar patrones y comunicacion de entrevista |
+
+## Regla para no frustrarte
+
+Usa esta escala:
+
+| Tiempo atascado | Accion |
+|---|---|
+| 5 min | Reescribe el problema con tus palabras |
+| 10 min | Haz un ejemplo pequeno a mano |
+| 20 min | Lee una pista, no la solucion completa |
+| 35 min | Mira la idea principal y cierra la solucion |
+| Dia siguiente | Resuelve de nuevo sin mirar |
+
+Atascarse no significa que no entiendes DSA. Normalmente significa que falta reconocer el patron.
+
+## Formato recomendado para soluciones
+
+Guarda cada intento asi, usando la extension del lenguaje que estes practicando:
+
+```text
+solutions/
+  02-arrays/
+    two-sum.solution
+    two-sum.md
+```
+
+En el `.md`, usa [templates/problem-notes.md](./templates/problem-notes.md) para explicar:
+
+- que pide el problema;
+- fuerza bruta;
+- pseudocodigo;
+- patron usado;
+- complejidad;
+- errores que cometiste;
+- que debes recordar.
+
+## Lenguaje
+
+Este repo debe ensenarte DSA, no un lenguaje especifico.
+
+Usa el lenguaje con el que estes mas comodo. En los apuntes, prioriza:
+
+- explicar la idea en palabras;
+- escribir pseudocodigo;
+- luego traducirlo a tu lenguaje.
+
+Si un ejemplo antiguo aparece con sintaxis de un lenguaje concreto, usalo solo como referencia del algoritmo. La fuente de verdad debe ser el patron, no la sintaxis.
+
+## Cheatsheet rapido
+
+| Estructura | Access | Search | Insert | Delete |
+|---|---:|---:|---:|---:|
 | Array | O(1) | O(n) | O(n) | O(n) |
 | Linked List | O(n) | O(n) | O(1) | O(1) |
-| Hash Table | — | O(1)* | O(1)* | O(1)* |
-| BST (balanced) | — | O(log n) | O(log n) | O(log n) |
-| Heap | — | O(n) | O(log n) | O(log n) |
-| Stack/Queue | — | O(n) | O(1) | O(1) |
+| Hash Table | - | O(1)* | O(1)* | O(1)* |
+| Balanced BST | - | O(log n) | O(log n) | O(log n) |
+| Heap | - | O(n) | O(log n) | O(log n) |
+| Stack/Queue | - | O(n) | O(1) | O(1) |
 
-*average case
-
-## Compile Your Solutions
-
-```bash
-g++ -std=c++17 -Wall -O2 -o solution solution.cpp
-./solution
-```
+`*` promedio; en peor caso puede degradarse.
