@@ -9,11 +9,30 @@ La prioridad de este repo no es memorizar soluciones. La prioridad es aprender a
 Si DSA te cuesta, sigue este orden:
 
 1. Lee [00-start-here/README.md](./00-start-here/README.md).
-2. Practica primero [00-start-here/basic-mechanics.md](./00-start-here/basic-mechanics.md).
-3. Usa el ciclo de estudio de [00-start-here/problem-solving-loop.md](./00-start-here/problem-solving-loop.md).
-4. Marca avance en [00-start-here/progress-tracker.md](./00-start-here/progress-tracker.md).
-5. Cuando resuelvas un problema, copia la estructura de [templates/problem-notes.md](./templates/problem-notes.md).
-6. Guarda tus soluciones en `solutions/` usando carpetas por modulo.
+2. Revisa [00-start-here/repo-audit.md](./00-start-here/repo-audit.md) para entender que faltaba y como esta cubierto.
+3. Usa [00-start-here/diagnostic.md](./00-start-here/diagnostic.md) cuando falles y no sepas que estudiar.
+4. Sigue [00-start-here/learning-roadmap.md](./00-start-here/learning-roadmap.md).
+5. Practica con [00-start-here/practice-ladder.md](./00-start-here/practice-ladder.md).
+6. Aprende [00-start-here/state-and-candidates.md](./00-start-here/state-and-candidates.md).
+7. Aprende [00-start-here/data-structures-by-operation.md](./00-start-here/data-structures-by-operation.md).
+8. Lee [00-start-here/how-to-study-a-problem.md](./00-start-here/how-to-study-a-problem.md).
+9. Usa el ciclo de estudio de [00-start-here/problem-solving-loop.md](./00-start-here/problem-solving-loop.md).
+10. Marca avance en [00-start-here/progress-tracker.md](./00-start-here/progress-tracker.md).
+11. Cuando resuelvas un problema, copia la estructura de [templates/problem-notes.md](./templates/problem-notes.md).
+12. Guarda tus soluciones en `solutions/` usando carpetas por modulo.
+
+## Arquitectura del repo
+
+| Carpeta | Proposito |
+|---|---|
+| [00-start-here](./00-start-here/) | Diagnostico, fundamentos, roadmap y escalera de practica |
+| [01-complexity](./01-complexity/) | Big-O, tiempo, espacio y recursion |
+| [02-arrays](./02-arrays/) | Recorridos, candidatos, two pointers, sliding window, prefix sums |
+| [03-strings](./03-strings/) | Construccion de strings, repeticion, frecuencia, palindromos, ventanas |
+| [04-14](./04-linked-lists/) | Estructuras y patrones principales de DSA |
+| [15-interview-patterns](./15-interview-patterns/) | Framework de entrevista y mapa de patrones |
+| [templates](./templates/) | Plantillas para notas y soluciones |
+| [solutions](./solutions/) | Tus intentos y soluciones |
 
 ## Como estudiar cada modulo
 
@@ -32,7 +51,7 @@ Para cada tema, no saltes directo a los problemas dificiles.
 
 | Orden | Modulo | Objetivo |
 |---|---|---|
-| 00 | [Start Here](./00-start-here/) | Dominar mecanicas basicas: recorrer, construir, contar, manejar limites |
+| 00 | [Start Here](./00-start-here/) | Diagnosticar fallos y dominar mecanicas basicas: recorrer, construir, contar, manejar limites y candidatos |
 | 01 | [Complexity](./01-complexity/) | Entender tiempo, espacio y por que una solucion escala mejor que otra |
 | 02 | [Arrays](./02-arrays/) | Practicar recorridos simples antes de two pointers, sliding window, prefix sums y Kadane |
 | 08 | [Hashing](./08-hashing/) | Aprender a cambiar busquedas O(n) por consultas O(1) promedio |

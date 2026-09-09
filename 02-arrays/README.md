@@ -7,12 +7,15 @@ Aprender primero a recorrer arrays y construir respuestas, luego los patrones ma
 ## Lee en este orden
 
 1. [Array Techniques](./01-techniques.md)
-2. [Exercises](./exercises.md)
+2. [Worked Examples](./worked-examples/README.md)
+3. [Exercises](./exercises.md)
 
 ## Debes poder explicar
 
 - Como recorrer un array y construir un resultado.
 - Cuando usar indices en vez de un loop simple.
+- Como mantener estado y candidatos mientras recorres.
+- Como usar condiciones `empty OR better`.
 - Cuando usar two pointers.
 - Cuando una ventana tiene tamano fijo o variable.
 - Como prefix sums convierten sumas de rango en O(1).
@@ -27,6 +30,9 @@ Empieza con:
 - Concatenation of Array
 - Running Sum
 - Richest Customer Wealth
+- Find Minimum
+- Second Largest
+- Increasing Triplet Subsequence
 - Two Sum
 - Best Time to Buy and Sell Stock
 - Maximum Subarray

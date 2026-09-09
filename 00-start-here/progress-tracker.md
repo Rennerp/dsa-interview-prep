@@ -12,9 +12,13 @@ Marca avances aqui. No necesitas completar todo perfecto para avanzar.
 
 | Estado | Tema | Minimo para avanzar |
 |---|---|---|
+| [ ] | Diagnostico | Despues de fallar, puedo nombrar la habilidad que falto |
+| [ ] | Mecanica basica | Recorrer, construir, contar y manejar limites |
+| [ ] | Estructuras por operacion | Elegir estructura segun la operacion repetida |
 | [ ] | Big-O | Explicar O(1), O(n), O(n log n), O(n^2) |
 | [ ] | Arrays | Resolver Two Sum, Best Time to Buy/Sell Stock, Maximum Subarray |
 | [ ] | Simulacion | Resolver Merge Strings Alternately explicando indices |
+| [ ] | Estado y candidatos | Explicar `empty OR better` y ramas `if/else if/else` |
 | [ ] | Two Pointers | Explicar por que mover el puntero menor/mayor |
 | [ ] | Sliding Window | Saber cuando expandir y cuando contraer |
 | [ ] | Prefix Sums | Calcular suma de rango con resta de prefijos |

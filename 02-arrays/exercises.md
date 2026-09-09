@@ -118,7 +118,84 @@ Patron: nested traversal + mantener mejor valor.
 
 ---
 
+## Beginner 5: Find Minimum [Easy]
+
+Dado un array, devuelve el menor numero.
+
+Este ejercicio existe para practicar la condicion:
+
+```text
+empty OR better
+```
+
+Pseudocodigo:
+
+```text
+minimum = empty
+
+for each num in nums:
+    if minimum is empty OR num < minimum:
+        minimum = num
+
+return minimum
+```
+
+Patron: estado + mejor candidato.
+
+---
+
+## Beginner 6: Second Largest [Easy]
+
+Dado un array, encuentra el segundo numero mas grande.
+
+No pienses en ordenar primero. Practica mantener candidatos.
+
+Preguntas:
+
+- Que guarda `largest`?
+- Que guarda `second_largest`?
+- Que pasa si el numero actual mejora `largest`?
+- Que pasa si no mejora `largest`, pero mejora `second_largest`?
+
+Patron: dos candidatos + ramas excluyentes.
+
+---
+
+## Practice: Increasing Triplet Subsequence [Medium]
+
+Worked example: [Increasing Triplet Subsequence](./worked-examples/increasing-triplet-subsequence.md)
+
+Dado `nums`, devuelve `true` si existe:
+
+```text
+i < j < k
+nums[i] < nums[j] < nums[k]
+```
+
+No empieces con hash map ni two pointers desde extremos.
+
+Piensa en:
+
+```text
+first = mejor candidato pequeno
+second = mejor candidato mediano
+```
+
+Preguntas guia:
+
+- Que significa que `first` este vacio?
+- Que significa que `second` este vacio?
+- Cuando un numero mejora `first`?
+- Cuando un numero mejora `second`?
+- Si un numero no mejora ni `first` ni `second`, que puedes concluir?
+
+Patron: estado + candidatos crecientes.
+
+---
+
 ## Exercise 1: Two Sum [Easy]
+
+Worked example: [Two Sum](./worked-examples/two-sum.md)
 
 Given an unsorted array and a target, return indices of two numbers that add up to target. Each input has exactly one solution.
 
@@ -135,6 +212,8 @@ Time: O(n), Space: O(n).
 ---
 
 ## Exercise 2: Best Time to Buy and Sell Stock [Easy]
+
+Worked example: [Best Time to Buy and Sell Stock](./worked-examples/best-time-to-buy-sell-stock.md)
 
 Find the maximum profit from one buy and one sell (buy before sell).
 

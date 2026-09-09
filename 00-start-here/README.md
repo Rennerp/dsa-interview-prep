@@ -38,12 +38,19 @@ Si tienes menos tiempo, haz solo una cosa: repasar un problema que ya viste.
 
 Haz solo estos primero:
 
-1. [Basic Mechanics](./basic-mechanics.md)
-2. [Problem-Solving Loop](./problem-solving-loop.md)
-3. [Big-O](../01-complexity/01-big-o.md)
-4. [Arrays: recorrer y construir](../02-arrays/01-techniques.md#antes-de-patrones-recorrer-y-construir)
-5. [Strings: leer, agregar, avanzar](../03-strings/01-techniques.md#antes-de-algoritmos-leer-agregar-avanzar)
-6. [Hashing](../08-hashing/01-hashing.md)
+1. [Diagnostic](./diagnostic.md)
+2. [Repo Audit](./repo-audit.md)
+3. [Learning Roadmap](./learning-roadmap.md)
+4. [Practice Ladder](./practice-ladder.md)
+5. [Basic Mechanics](./basic-mechanics.md)
+6. [State and Candidates](./state-and-candidates.md)
+7. [Data Structures By Operation](./data-structures-by-operation.md)
+8. [How To Study A Problem](./how-to-study-a-problem.md)
+9. [Problem-Solving Loop](./problem-solving-loop.md)
+10. [Big-O](../01-complexity/01-big-o.md)
+11. [Arrays: recorrer y construir](../02-arrays/01-techniques.md#antes-de-patrones-recorrer-y-construir)
+12. [Strings: leer, agregar, avanzar](../03-strings/01-techniques.md#antes-de-algoritmos-leer-agregar-avanzar)
+13. [Hashing](../08-hashing/01-hashing.md)
 
 Despues de eso, vuelve al README principal y sigue la ruta por niveles.
 
@@ -64,10 +71,11 @@ Usa este orden:
 
 1. Reduce el input a 2 o 3 elementos.
 2. Pregunta si basta con recorrer y construir un resultado.
-3. Escribe la fuerza bruta.
-4. Pregunta que operacion se repite mucho.
-5. Busca una estructura que haga esa operacion mas barata.
-6. Mira una pista pequena.
-7. Reescribe la solucion con tus palabras.
+3. Pregunta que estado necesitas recordar entre iteraciones.
+4. Escribe la fuerza bruta.
+5. Pregunta que operacion se repite mucho.
+6. Busca una estructura que haga esa operacion mas barata.
+7. Mira una pista pequena.
+8. Reescribe la solucion con tus palabras.
 
 Evita copiar una solucion completa sin escribir despues por que funciona.

@@ -85,6 +85,7 @@ Luego elige un patron.
 | Problema repetido | Patron probable |
 |---|---|
 | Construir una respuesta paso a paso con reglas simples | Simulation |
+| Mantener la mejor posibilidad mientras recorres | State / candidates |
 | Buscar si un valor existe | Hash set/map |
 | Comparar pares en array ordenado | Two pointers |
 | Trabajar con subarray contiguo | Sliding window |

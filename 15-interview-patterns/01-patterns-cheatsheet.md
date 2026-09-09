@@ -1,114 +1,118 @@
 # Interview Patterns Cheatsheet
 
+Usa esta tabla como referencia rapida despues de leer el [Pattern Decision Tree](./pattern-decision-tree.md).
+
 ## Pattern Recognition Guide
 
-When you see a problem, use this table to identify the right approach before coding.
+Cuando veas un problema, intenta identificar la forma antes de escribir codigo.
 
 ---
 
 ### Array / String Patterns
 
-| Signal | Pattern | Example Problems |
-|--------|---------|-----------------|
-| "Find pair/triplet summing to X" | Two pointers or hash map | Two Sum, 3Sum |
-| "Subarray with condition" | Sliding window | Longest substring, Min window |
-| "Range sum queries" | Prefix sums | Subarray sum = K |
-| "Contiguous subarray max/min" | Kadane's / DP | Max subarray |
-| "Array contains 1..n" | Cyclic sort / index-as-hash | Missing number, duplicates |
-| "Sorted array, find target" | Binary search | Search rotated array |
-| "Distinct previous/next smaller/larger" | Monotonic stack | Daily temperatures |
-| "Frequency count" | Hash map | Group anagrams, top K |
+| Senal | Patron | Ejemplos |
+|---|---|---|
+| construir resultado paso a paso | simulacion | Merge Strings Alternately |
+| mantener mejor posibilidad | estado/candidatos | Increasing Triplet |
+| pair/triplet sum | two pointers o hash map | Two Sum, 3Sum |
+| subarray/substring con condicion | sliding window | Longest Substring |
+| range sum | prefix sums | Subarray Sum = K |
+| subarray max/min contiguo | Kadane / DP | Maximum Subarray |
+| array contiene 1..n | cyclic sort / index-as-hash | Missing Number |
+| sorted array, find target | binary search | Search Rotated Array |
+| next greater/smaller | monotonic stack | Daily Temperatures |
+| frequency count | hash map | Group Anagrams |
 
 ---
 
 ### Linked List Patterns
 
-| Signal | Pattern | Example Problems |
-|--------|---------|-----------------|
-| "Detect cycle" | Fast & slow pointers | Cycle detection |
-| "Find middle" | Fast & slow pointers | Middle of list |
-| "Reverse sublist" | Pointer manipulation | Reverse k-groups |
-| "Merge sorted lists" | Dummy head | Merge two sorted lists |
-| "K from end" | Two pointers (gap k) | Remove nth from end |
+| Senal | Patron | Ejemplos |
+|---|---|---|
+| detectar ciclo | fast/slow pointers | Linked List Cycle |
+| encontrar middle | fast/slow pointers | Middle of List |
+| invertir sublista | pointer manipulation | Reverse k-Group |
+| merge sorted lists | dummy head | Merge Two Sorted Lists |
+| k desde final | gap pointers | Remove Nth from End |
 
 ---
 
 ### Tree Patterns
 
-| Signal | Pattern | Example Problems |
-|--------|---------|-----------------|
-| "Level by level" | BFS | Level order traversal |
-| "Path sum" | DFS preorder | Path sum, max path |
-| "Validate BST" | DFS with bounds | Validate BST |
-| "Lowest common ancestor" | Postorder DFS | LCA |
-| "Serialize/deserialize" | BFS or preorder | Serialize tree |
-| "Kth smallest in BST" | Inorder (sorted) | Kth smallest |
+| Senal | Patron | Ejemplos |
+|---|---|---|
+| level by level | BFS | Level Order Traversal |
+| path sum | DFS | Path Sum |
+| validate BST | DFS con limites | Validate BST |
+| lowest common ancestor | postorder DFS | LCA |
+| serialize/deserialize | BFS o preorder | Serialize Tree |
+| kth smallest in BST | inorder | Kth Smallest |
 
 ---
 
 ### Graph Patterns
 
-| Signal | Pattern | Example Problems |
-|--------|---------|-----------------|
-| "Shortest path, unweighted" | BFS | Word ladder, rotten oranges |
-| "Shortest path, weighted" | Dijkstra | Network delay |
-| "All paths / connectivity" | DFS | Number of islands, clone graph |
-| "Can we schedule / order tasks?" | Topological sort | Course schedule |
-| "Connected components / union" | Union-Find | Redundant connection |
-| "Grid traversal" | BFS/DFS on 4 directions | Pacific Atlantic |
+| Senal | Patron | Ejemplos |
+|---|---|---|
+| shortest path sin pesos | BFS | Word Ladder, Rotting Oranges |
+| shortest path con pesos no negativos | Dijkstra | Network Delay |
+| connectivity/components | DFS/BFS | Number of Islands |
+| schedule/order tasks | topological sort | Course Schedule |
+| connected components/union | Union-Find | Redundant Connection |
+| grid traversal | BFS/DFS 4 direcciones | Pacific Atlantic |
 
 ---
 
 ### DP Patterns
 
-| Signal | Pattern | Type |
-|--------|---------|------|
-| "Climb n stairs in 1 or 2 steps" | Fibonacci-style | 1D DP |
-| "Max profit from non-adjacent" | House robber | 1D DP |
-| "Minimum cost path in grid" | Grid DP | 2D DP |
-| "Longest common/increasing subsequence" | LCS/LIS | 2D DP / 1D DP |
-| "Can we make target from elements?" | Subset sum / knapsack | DP |
-| "Minimum coins/operations" | Unbounded knapsack | DP |
-| "Counting paths / ways" | Combinatorial DP | DP |
-| "Partition into optimal parts" | Interval DP | DP |
+| Senal | Patron | Tipo |
+|---|---|---|
+| climb stairs | Fibonacci-style | 1D DP |
+| max profit non-adjacent | House Robber | 1D DP |
+| minimum cost path in grid | Grid DP | 2D DP |
+| longest common/increasing subsequence | LCS/LIS | 2D/1D DP |
+| make target from elements | subset sum / knapsack | DP |
+| minimum coins/operations | unbounded knapsack | DP |
+| counting paths/ways | combinatorial DP | DP |
+| partition optimal parts | interval DP | DP |
 
 ---
 
 ### Other Patterns
 
-| Signal | Pattern | Example |
-|--------|---------|---------|
-| "Find kth largest" | Heap (size k) | Kth largest element |
-| "Median of stream" | Two heaps | Find median from stream |
-| "Top K frequent" | Heap + hash | Top K frequent |
-| "Prefix search / autocomplete" | Trie | Autocomplete, word search II |
-| "Generate all / count all subsets/permutations" | Backtracking | Subsets, permutations |
-| "Minimize max / maximize min" | Binary search on answer | Ship packages, Koko bananas |
-| "Interval problems" | Sort + greedy | Merge intervals, meeting rooms |
+| Senal | Patron | Ejemplo |
+|---|---|---|
+| kth largest/smallest | heap de tamano k | Kth Largest |
+| median of stream | two heaps | Find Median from Stream |
+| top K frequent | heap + hash | Top K Frequent |
+| prefix search/autocomplete | trie | Word Search II |
+| generate all subsets/permutations | backtracking | Subsets |
+| minimize max / maximize min | binary search on answer | Koko Bananas |
+| interval problems | sort + greedy | Merge Intervals |
 
 ---
 
 ## Time Complexity Quick Reference
 
-| Target complexity | Hints |
-|-------------------|-------|
-| O(1) | Math formula, hash table lookup |
-| O(log n) | Binary search, balanced BST, heap |
-| O(n) | Single pass, sliding window, BFS/DFS |
-| O(n log n) | Sort, merge sort, heap-based |
-| O(n²) | Two nested loops, simple DP |
-| O(n³) | Triple nested, interval DP |
-| O(2ⁿ) | All subsets, backtracking |
-| O(n!) | All permutations |
+| Complejidad | Pistas |
+|---|---|
+| O(1) | formula, lookup |
+| O(log n) | binary search, heap operation |
+| O(n) | single pass, sliding window, BFS/DFS |
+| O(n log n) | sort, merge sort, heap-based |
+| O(n^2) | two nested loops, simple DP |
+| O(n^3) | triple nested, interval DP |
+| O(2^n) | all subsets, backtracking |
+| O(n!) | all permutations |
 
 ---
 
 ## Space Optimization Tips
 
-| Situation | Optimization |
-|-----------|-------------|
-| 2D DP where only prev row matters | Use 1D rolling array |
-| Storing all subsets | Use bitmask |
-| Graph visited array | Modify input in place (if allowed) |
-| Recursive DFS | Convert to iterative with explicit stack |
-| Prefix sums | Can often compute on the fly |
+| Situacion | Optimizacion |
+|---|---|
+| 2D DP donde solo importa fila previa | usar rolling array |
+| guardar todos los subsets | generar bajo demanda si se puede |
+| visited en grid | modificar input si esta permitido |
+| DFS recursivo profundo | usar stack explicito |
+| prefix sums | calcular on the fly si solo necesitas una pasada |

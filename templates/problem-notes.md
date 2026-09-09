@@ -45,6 +45,23 @@ Patron usado:
 
 Por que encaja:
 
+Pistas del enunciado:
+
+- 
+- 
+
+## Estado / Variables
+
+| Variable | Que significa | Valor inicial | Cuando cambia |
+|---|---|---|---|
+|  |  |  |  |
+
+Si una variable empieza vacia, explica el caso:
+
+```text
+empty OR better:
+```
+
 ## Idea optimizada
 
 Explicacion corta:
@@ -80,6 +97,14 @@ Espacio:
 
 - 
 - 
+
+## Por que falle o me trabe
+
+```text
+Me falto reconocer:
+Me falto definir:
+Me falto probar:
+```
 
 ## Que debo recordar
 

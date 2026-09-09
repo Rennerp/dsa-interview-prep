@@ -78,6 +78,113 @@ Si el enunciado dice "haz A, luego B, repite, y si sobra algo agregalo",
 probablemente necesitas indices + result.
 ```
 
+## Mantener estado y candidatos
+
+Algunos problemas no piden construir un resultado. Piden saber si existe algo, o cual es la mejor posibilidad hasta ahora.
+
+En esos casos recorres el array y guardas estado.
+
+```text
+state = empty or initial value
+
+for each num in nums:
+    update state using num
+
+return answer based on state
+```
+
+## Empty OR better
+
+Cuando una variable empieza vacia, la condicion suele tener esta forma:
+
+```text
+if candidate is empty OR num improves candidate:
+    candidate = num
+```
+
+Ejemplo: minimo visto hasta ahora.
+
+```text
+minimum = empty
+
+for each num in nums:
+    if minimum is empty OR num < minimum:
+        minimum = num
+```
+
+El `OR` existe porque necesitas cubrir dos casos:
+
+- todavia no tienes candidato;
+- ya tienes candidato, pero encontraste uno mejor.
+
+## Ramas excluyentes para clasificar
+
+Cuando usas `if / else if / else`, cada numero cae en una sola categoria.
+
+```text
+for each num in nums:
+    if num belongs to category A:
+        update A
+    else if num belongs to category B:
+        update B
+    else:
+        num belongs to category C
+```
+
+Este estilo sirve cuando quieres mantener candidatos ordenados por prioridad.
+
+Ejemplo conceptual:
+
+```text
+first = empty
+second = empty
+
+for each num:
+    if num improves first:
+        update first
+    else if num improves second:
+        update second
+    else:
+        num completes the pattern
+```
+
+Lo importante:
+
+- el `else if` solo se revisa si el `if` fallo;
+- el `else` significa que las condiciones anteriores fallaron;
+- por eso puedes sacar una conclusion fuerte en el `else`.
+
+## Increasing candidates
+
+Usa este patron cuando el problema pregunta si existe una subsecuencia creciente, como:
+
+```text
+i < j < k
+nums[i] < nums[j] < nums[k]
+```
+
+No necesitas guardar todos los indices. Necesitas guardar los mejores candidatos.
+
+```text
+first = mejor candidato pequeno
+second = mejor candidato mediano
+```
+
+La pregunta para cada numero es:
+
+```text
+Puede mejorar first?
+Si no, puede mejorar second?
+Si no, entonces es mayor que ambos candidatos?
+```
+
+Antes de programarlo, llena esta tabla:
+
+| Variable | Que significa | Cuando mejora |
+|---|---|---|
+| first | mejor pequeno visto | cuando encuentro algo mas pequeno o igual |
+| second | mejor mediano visto | cuando encuentro algo mayor que first pero menor o igual que second |
+
 ## Two Pointers
 
 Usa dos indices cuando el problema habla de pares, extremos, comparaciones o mover limites.
@@ -292,6 +399,7 @@ Idea clave:
 | Pista del problema | Patron probable |
 |---|---|
 | "construir resultado", "alternar", "agregar sobrantes" | recorrido con indices |
+| "existe una secuencia creciente", "mejor candidato" | estado/candidatos |
 | "array ordenado", "par", "dos valores" | Two pointers |
 | "subarray contiguo de tamano k" | Sliding window fija |
 | "substring/subarray mas largo/corto que cumple condicion" | Sliding window variable |

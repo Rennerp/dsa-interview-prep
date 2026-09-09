@@ -6,8 +6,9 @@ Consolidar patrones y practicar como explicar soluciones en entrevista.
 
 ## Lee en este orden
 
-1. [Interview Patterns Cheatsheet](./01-patterns-cheatsheet.md)
-2. [Problem-Solving Framework](./02-problem-solving-framework.md)
+1. [Problem-Solving Framework](./02-problem-solving-framework.md)
+2. [Pattern Decision Tree](./pattern-decision-tree.md)
+3. [Interview Patterns Cheatsheet](./01-patterns-cheatsheet.md)
 
 ## Debes poder explicar
 

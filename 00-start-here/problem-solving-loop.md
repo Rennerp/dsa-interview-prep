@@ -53,6 +53,7 @@ Ejemplos:
 | Si repites... | Puede servir... |
 |---|---|
 | construir una respuesta paso a paso siguiendo reglas | simulacion |
+| recordar la mejor posibilidad hasta ahora | estado/candidatos |
 | buscar si un valor existe | hash set/map |
 | probar pares en array ordenado | two pointers |
 | sumar rangos muchas veces | prefix sums |
@@ -72,6 +73,15 @@ Ejemplo:
 
 ```text
 Voy a usar hash map porque necesito saber en O(1) promedio si ya vi el complemento.
+```
+
+Si el patron usa estado, define esto antes del codigo:
+
+```text
+Variable:
+Que significa:
+Valor inicial:
+Cuando se actualiza:
 ```
 
 ## 6. Codigo pequeno
